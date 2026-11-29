@@ -32,11 +32,9 @@ window.TTK = {
       medio: "",
       picante: "",
     },
-    hero: {                         // 시작 화면 뚝배기 속 폴폴이 (투명 배경)
-      suave: "",
-      medio: "",
-      picante: "",
-    },
+    // 시작 화면 메인 일러스트 (500×550 비율, 투명 배경 GIF/WebP/PNG)
+    // 비어 있으면 코드로 그린 뚝배기가 대신 표시됩니다.
+    heroImage: "assets/hero/start-pot.webp",
     quizMascot: "",                 // 퀴즈 카드 아래 반응하는 캐릭터 (투명 배경)
     food: {                         // 결과/레시피 음식 이미지 (가로 4:3 권장)
       suave: "",                    // 예: "assets/food/almejas.jpg"

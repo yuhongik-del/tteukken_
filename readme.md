@@ -17,7 +17,7 @@ python3 -m http.server 8000
 ## 파일 구조
 ```
 index.html          화면 골격 + 아이콘 SVG
-css/fonts.css       폰트(사이트에 포함) — Bagel Fat One · Fira Sans Condensed · Pretendard
+css/fonts.css       폰트(사이트에 포함) — Bagel Fat One(제목) · Fira Sans Condensed(퀴즈 질문) · Noto Sans / Noto Sans KR(본문)
 css/style.css       디자인 시스템 (토큰 → 컴포넌트 → 화면 → 모션)
 js/data.js          ★ 질문 · 결과 문구 · 레시피 · 이미지 경로 (여기만 수정)
 js/app.js           라우터 · 점수 계산 · 화면 렌더링 · 뚝배기 일러스트
@@ -36,7 +36,7 @@ assets/logo/        로고를 넣을 곳
 | 로고 ✅ | `assets.logo` → `assets/logo/tteukkeun-logo.svg` | SVG 원본 그대로 (시작 48px · 결과 44px, 파비콘 겸용) |
 | 결과 화면 캐릭터 ✅ | `assets.characters.*` → `assets/characters/result-*.png` | 1080×1080 투명 PNG |
 | 음료 페어링 이미지 | `assets.pairing.*` | 비어 있으면 표시하지 않음 |
-| 시작 화면 뚝배기 속 캐릭터 | `assets.hero.*` | 투명 PNG, 아래쪽은 국물에 잠기므로 상반신 중심 |
+| 시작 화면 일러스트 | `assets.heroImage` → `assets/hero/` | 500×550 비율, 투명 배경 GIF/WebP |
 | 퀴즈 카드 아래 반응 캐릭터 | `assets.quizMascot` | 투명 PNG |
 | 음식 사진 | `assets.food.*` | 4:3 JPG/WebP, 1600px 이하 |
 

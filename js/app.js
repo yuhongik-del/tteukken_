@@ -132,15 +132,42 @@
     });
   }
 
+  /* Start illustration (500×550 artboard). Steam strokes sit in the empty
+     band above the characters' heads; a halftone shadow sits under the base. */
+  const HERO_STEAM = [
+    // x, bottom y, wave height — bottoms stay clear of the heads (≈148 / 108 / 146)
+    [112, 128, 98], [250, 90, 70], [388, 126, 98],
+  ];
+  function halftoneShadow(cx = 250, cy = 521, rx = 178, ry = 22, step = 6.5) {
+    let dots = "";
+    for (let row = 0, y = cy - ry; y <= cy + ry; y += step * 0.866, row++) {
+      for (let x = cx - rx + (row % 2 ? step / 2 : 0); x <= cx + rx; x += step) {
+        const d = Math.hypot((x - cx) / rx, (y - cy) / ry);
+        if (d >= 1) continue;
+        const r = 2.9 * Math.pow(1 - d * d, 0.75);
+        if (r > 0.45) dots += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}"/>`;
+      }
+    }
+    return dots;
+  }
   function renderHero() {
     const el = $("[data-hero-pot]");
-    el.innerHTML = pot({
-      slots: [
-        { pos: "l", label: "SUAVE", src: D.assets.hero.suave, delay: 0 },
-        { pos: "c", label: "MEDIO", src: D.assets.hero.medio, delay: 0.35 },
-        { pos: "r", label: "PICANTE", src: D.assets.hero.picante, delay: 0.7 },
-      ],
-    });
+    if (!D.assets.heroImage) {
+      el.innerHTML = pot({
+        slots: [{ pos: "l", label: "SUAVE" }, { pos: "c", label: "MEDIO", delay: 0.35 }, { pos: "r", label: "PICANTE", delay: 0.7 }],
+      });
+      return;
+    }
+    const steam = HERO_STEAM.map(([x, y, h], i) => {
+      const q = h / 2;
+      return `<path style="--i:${i}" d="M${x},${y}c-15,${-q * 0.36} 13,${-q * 0.6} 0,${-q}c-13,${-q * 0.38} 13,${-q * 0.62} 0,${-q}"/>`;
+    }).join("");
+    el.innerHTML = `
+      <div class="hero-art">
+        <svg class="hero-shadow" viewBox="0 0 500 550" aria-hidden="true">${halftoneShadow()}</svg>
+        <img class="hero-img" src="${esc(D.assets.heroImage)}" alt="" width="500" height="550" decoding="async" fetchpriority="high">
+        <svg class="hero-steam" viewBox="0 0 500 550" aria-hidden="true">${steam}</svg>
+      </div>`;
   }
 
   /* ---------------------------------------------------------------------
