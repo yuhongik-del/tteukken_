@@ -36,7 +36,7 @@ assets/logo/        로고를 넣을 곳
 | 로고 ✅ | `assets.logo` → `assets/logo/tteukkeun-logo.svg` | SVG 원본 그대로 (시작 48px · 결과 44px, 파비콘 겸용) |
 | 결과 화면 캐릭터 ✅ | `assets.characters.*` → `assets/characters/result-*.png` | 1080×1080 투명 PNG |
 | 음료 페어링 이미지 | `assets.pairing.*` | 비어 있으면 표시하지 않음 |
-| 시작 화면 일러스트 | `assets.heroImage` → `assets/hero/` | 500×550 비율, 투명 배경 GIF/WebP |
+| 시작 화면 일러스트 | `assets.heroImageWebp` 등 → `assets/hero/` | 애니메이션 WebP. 원본 PNG 프레임(1000×1100, 30fps, 151장)은 `assets/hero/frames/`에 보관 |
 | 퀴즈 카드 아래 반응 캐릭터 | `assets.quizMascot` | 투명 PNG |
 | 음식 사진 | `assets.food.*` | 4:3 JPG/WebP, 1600px 이하 |
 
