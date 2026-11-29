@@ -135,12 +135,13 @@
   /* Start illustration (500×550 artboard). Steam strokes sit in the empty
      band above the characters' heads; a halftone shadow sits under the base. */
   const HERO_STEAM = [
-    // x, bottom y, wave height. Highest head over all 125 GIF frames is
-    // y 146 / 102 / 141, so even at the lowest point of the animation (+4)
-    // plus the round cap (+4) every stroke stays ≥10px above the heads.
-    [112, 126, 98], [250, 84, 64], [388, 122, 96],
+    // x, bottom y, wave height (500×550 coordinates). Over all 151 frames
+    // the artwork within ±22px of each x never rises above y 125 / 96 / 118,
+    // so even at the lowest point of the animation (+4) plus the round cap
+    // (+4) every stroke stays ≥10px above the heads.
+    [112, 106, 88], [250, 78, 56], [388, 100, 86],
   ];
-  function halftoneShadow(cx = 250, cy = 524, rx = 178, ry = 22, step = 6.5) {
+  function halftoneShadow(cx = 250, cy = 487, rx = 168, ry = 21, step = 6.5) {
     let dots = "";
     for (let row = 0, y = cy - ry; y <= cy + ry; y += step * 0.866, row++) {
       for (let x = cx - rx + (row % 2 ? step / 2 : 0); x <= cx + rx; x += step) {

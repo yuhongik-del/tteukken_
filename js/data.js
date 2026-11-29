@@ -32,12 +32,12 @@ window.TTK = {
       medio: "",
       picante: "",
     },
-    // 시작 화면 메인 일러스트 (500×550 비율, 투명 배경)
-    //   heroImage      원본 GIF — WebP를 못 띄우는 브라우저용
-    //   heroImageWebp  같은 애니메이션을 무손실 WebP로 변환한 파일 (화질 동일, 7.4MB → 6.4MB, 기본으로 사용)
+    // 시작 화면 메인 일러스트 (1000×1100 PNG 151프레임 · 30fps, 투명 배경)
+    //   heroImageWebp  애니메이션 WebP (압축 80, 5.3MB) — 기본으로 사용
     //   heroImageStill 정지 이미지 — '동작 줄이기'를 켠 사용자용
+    //   heroImage      정지 PNG — WebP를 못 띄우는 오래된 브라우저용
     // heroImage 가 비어 있으면 코드로 그린 뚝배기가 대신 표시됩니다.
-    heroImage: "assets/hero/start-pot.gif",
+    heroImage: "assets/hero/start-pot-still.png",
     heroImageWebp: "assets/hero/start-pot.webp",
     heroImageStill: "assets/hero/start-pot-still.webp",
     quizMascot: "",                 // 퀴즈 카드 아래 반응하는 캐릭터 (투명 배경)
