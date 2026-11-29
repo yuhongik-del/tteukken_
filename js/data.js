@@ -34,7 +34,7 @@ window.TTK = {
     },
     // 시작 화면 메인 일러스트 (500×550 비율, 투명 배경)
     //   heroImage      원본 GIF — WebP를 못 띄우는 브라우저용
-    //   heroImageWebp  같은 애니메이션을 WebP로 변환한 파일 (7.4MB → 1.8MB, 기본으로 사용)
+    //   heroImageWebp  같은 애니메이션을 무손실 WebP로 변환한 파일 (화질 동일, 7.4MB → 6.4MB, 기본으로 사용)
     //   heroImageStill 정지 이미지 — '동작 줄이기'를 켠 사용자용
     // heroImage 가 비어 있으면 코드로 그린 뚝배기가 대신 표시됩니다.
     heroImage: "assets/hero/start-pot.gif",
