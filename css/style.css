@@ -810,6 +810,52 @@ body[data-screen="start"] .start-copy > :nth-child(5) { animation-delay: .22s; }
 /* pause ambient loops when nobody can see them */
 .screen[hidden] * { animation-play-state: paused !important; }
 
+/* ---------- 11b. Compact mobile type ------------------------------------
+   Phones often run with an enlarged system font (Android in-app browsers
+   such as Instagram's scale page text with it). Tighter mobile sizes keep
+   the start button and a whole quiz question on one screen even at ~130%. */
+@media (max-width: 899px) {
+  body { font-size: 1rem; }
+
+  /* start */
+  .start-visual { width: min(100%, 300px, 34svh * .91); margin-top: 4px; margin-bottom: -5%; }
+  .start-title { font-size: clamp(1.75rem, 1.1rem + 3.2vw, 2.5rem); line-height: 1.04; }
+  .start-title-ko { margin-top: 8px; font-size: clamp(1.125rem, .95rem + 1vw, 1.4rem); }
+  .start-sub { margin-top: 14px; font-size: 1rem; line-height: 1.45; }
+  .start-sub-ko { font-size: .875rem; }
+  .start-actions { margin-top: 18px; gap: 10px; }
+  .start-meta { font-size: .8125rem; }
+  .start-meta-ko { flex-basis: 100%; }
+  .start-meta-ko::before { content: none; }
+  .brandbar { padding-top: 12px; }
+  .logo-link img { height: 40px; }
+  .signoff { padding-block: 14px 20px; font-size: .8125rem; }
+  .btn { min-height: 56px; padding-block: 10px; }
+  .btn-label { font-size: 1.25rem; }
+  .btn-sub { font-size: .75rem; }
+
+  /* quiz */
+  .quiz { padding-top: 16px; padding-bottom: 16px; }
+  .quiz-card { padding: 18px 16px 6px; }
+  .quiz-count { font-size: 1rem; }
+  .q-stage { padding-top: 20px; }
+  .q-title { font-size: clamp(1.375rem, 1.1rem + 1.4vw, 1.75rem); }
+  .q-ko { font-size: .875rem; margin-top: 4px; }
+  .options { margin-top: 16px; gap: 10px; }
+  .opt { min-height: 0; padding: 12px 14px 12px 14px; gap: 12px; }
+  .opt-badge { width: 38px; height: 38px; font-size: 1rem; }
+  .opt-es { font-size: 1rem; line-height: 1.35; }
+  .opt-ko { font-size: .8125rem; }
+  .back { margin-top: 10px; min-height: 44px; font-size: 1rem; }
+
+  /* result + recipe body copy */
+  .r-tag { font-size: clamp(1.25rem, 1rem + 1vw, 1.5rem); }
+  .r-tag-ko, .r-desc p[lang="ko"] { font-size: .9375rem; }
+  .r-desc p { font-size: 1.0625rem; }
+  .rc-lead .kf-ko, .rc-lead .kf-es, .step-list .kf-ko { font-size: 1rem; }
+  .step-list .kf-es { font-size: .9375rem; }
+}
+
 /* ---------- 12. Reduced motion ------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
