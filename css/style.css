@@ -241,7 +241,8 @@ html { scrollbar-color: var(--pot-rim) var(--paper-deep); }
 .hero-art { position: relative; width: 100%; aspect-ratio: 500 / 550; }
 .hero-art > * { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero-shadow { z-index: 0; fill: var(--brown); opacity: .5; }
-.hero-img { z-index: 1; object-fit: contain; }
+.hero-img { z-index: 1; }
+.hero-img img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .hero-steam { z-index: 2; overflow: visible; pointer-events: none; }
 .hero-steam path {
   fill: none; stroke: rgba(51, 30, 17, .32); stroke-width: 8; stroke-linecap: round;

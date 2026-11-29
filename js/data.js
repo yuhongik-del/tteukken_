@@ -32,9 +32,14 @@ window.TTK = {
       medio: "",
       picante: "",
     },
-    // 시작 화면 메인 일러스트 (500×550 비율, 투명 배경 GIF/WebP/PNG)
-    // 비어 있으면 코드로 그린 뚝배기가 대신 표시됩니다.
-    heroImage: "assets/hero/start-pot.webp",
+    // 시작 화면 메인 일러스트 (500×550 비율, 투명 배경)
+    //   heroImage      원본 GIF — WebP를 못 띄우는 브라우저용
+    //   heroImageWebp  같은 애니메이션을 WebP로 변환한 파일 (7.4MB → 1.8MB, 기본으로 사용)
+    //   heroImageStill 정지 이미지 — '동작 줄이기'를 켠 사용자용
+    // heroImage 가 비어 있으면 코드로 그린 뚝배기가 대신 표시됩니다.
+    heroImage: "assets/hero/start-pot.gif",
+    heroImageWebp: "assets/hero/start-pot.webp",
+    heroImageStill: "assets/hero/start-pot-still.webp",
     quizMascot: "",                 // 퀴즈 카드 아래 반응하는 캐릭터 (투명 배경)
     food: {                         // 결과/레시피 음식 이미지 (가로 4:3 권장)
       suave: "",                    // 예: "assets/food/almejas.jpg"

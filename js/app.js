@@ -135,10 +135,12 @@
   /* Start illustration (500×550 artboard). Steam strokes sit in the empty
      band above the characters' heads; a halftone shadow sits under the base. */
   const HERO_STEAM = [
-    // x, bottom y, wave height — bottoms stay clear of the heads (≈148 / 108 / 146)
-    [112, 128, 98], [250, 90, 70], [388, 126, 98],
+    // x, bottom y, wave height. Highest head over all 125 GIF frames is
+    // y 146 / 102 / 141, so even at the lowest point of the animation (+4)
+    // plus the round cap (+4) every stroke stays ≥10px above the heads.
+    [112, 126, 98], [250, 84, 64], [388, 122, 96],
   ];
-  function halftoneShadow(cx = 250, cy = 521, rx = 178, ry = 22, step = 6.5) {
+  function halftoneShadow(cx = 250, cy = 524, rx = 178, ry = 22, step = 6.5) {
     let dots = "";
     for (let row = 0, y = cy - ry; y <= cy + ry; y += step * 0.866, row++) {
       for (let x = cx - rx + (row % 2 ? step / 2 : 0); x <= cx + rx; x += step) {
@@ -165,7 +167,11 @@
     el.innerHTML = `
       <div class="hero-art">
         <svg class="hero-shadow" viewBox="0 0 500 550" aria-hidden="true">${halftoneShadow()}</svg>
-        <img class="hero-img" src="${esc(D.assets.heroImage)}" alt="" width="500" height="550" decoding="async" fetchpriority="high">
+        <picture class="hero-img">
+          ${D.assets.heroImageStill ? `<source media="(prefers-reduced-motion: reduce)" srcset="${esc(D.assets.heroImageStill)}" type="image/webp">` : ""}
+          ${D.assets.heroImageWebp ? `<source srcset="${esc(D.assets.heroImageWebp)}" type="image/webp">` : ""}
+          <img src="${esc(D.assets.heroImage)}" alt="" width="500" height="550" decoding="async" fetchpriority="high">
+        </picture>
         <svg class="hero-steam" viewBox="0 0 500 550" aria-hidden="true">${steam}</svg>
       </div>`;
   }
