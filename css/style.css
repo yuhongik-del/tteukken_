@@ -300,6 +300,13 @@ html { scrollbar-color: var(--pot-rim) var(--paper-deep); }
 .signoff { padding: 20px var(--gutter) 28px; text-align: center; font-size: .875rem; font-weight: 600; color: var(--ink-soft); }
 .signoff span { font-family: var(--f-display); font-weight: 400; color: var(--ink); letter-spacing: .02em; }
 
+/* mobile cover: centred type */
+@media (max-width: 899px) {
+  .start-copy { text-align: center; align-items: center; }
+  .start-sub { margin-inline: auto; }
+  .start-actions { align-self: stretch; }  /* keep the full-width start button */
+}
+
 @media (min-width: 900px) {
   .start-grid {
     display: grid;
