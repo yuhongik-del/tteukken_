@@ -443,6 +443,30 @@
   // Recipe content: Korean first, Spanish underneath
   const kf = (o, tag = "span") => o ? `${ko(o.ko, tag, "kf-ko")}<${tag} class="kf-es">${esc(o.es)}</${tag}>` : "";
   const hd = (koText, esText) => `${ko(koText, "span", "h-ko")}<span class="h-es">${esc(esText)}</span>`;
+  const same = (a, b) => { const n = (v) => String(v).replace(/\s/g, "").replace(/[~–-]/g, "-"); return n(a) === n(b); };
+
+  function ingredientRows(items) {
+    return items.map((x) => {
+      const q = x.qty || {};
+      const qty = q.ko && q.es && !same(q.ko, q.es) ? kf(q) : `<span class="kf-ko">${esc(q.es || q.ko || "")}</span>`;
+      return `<li><span class="ing-name">${kf(x)}</span><span class="ing-qty">${qty}</span></li>`;
+    }).join("");
+  }
+
+  function stepTip(step, i) {
+    if (!step.tips || !step.tips.length) return "";
+    const id = `tip-${i + 1}`;
+    return `
+      <span class="tip">
+        <button type="button" class="tip-btn" aria-expanded="false" aria-controls="${id}" aria-describedby="${id}">
+          ${icon("info")}<span class="sr-only">Consejo de TTEUKKEUN · 뜨끈의 조리 팁</span>
+        </button>
+        <span class="tip-pop" id="${id}" role="tooltip">
+          <span class="tip-label">${hd("뜨끈의 조리 팁", "Consejo de TTEUKKEUN")}</span>
+          ${step.tips.map((t) => `<span class="tip-item">${kf(t)}</span>`).join("")}
+        </span>
+      </span>`;
+  }
 
   function renderRecipe(type) {
     const t = D.types[type];
@@ -453,23 +477,20 @@
     const pairImg = D.assets.pairing && D.assets.pairing[type];
 
     el.innerHTML = `
-      <header class="rc-bar">
-        <a class="back" href="#/resultado/${type}">${icon("arrow-l")}<span>Volver al resultado</span></a>
+      <header class="rc-bar brandbar--field">
+        <a class="back" href="#/resultado/${type}">${icon("arrow-l")}<span>Volver<span class="rc-back-long"> al resultado</span></span></a>
         <div class="logo-slot" data-logo></div>
       </header>
 
-      <article class="rc">
-        <header class="rc-hero">
+      <article class="rc-card rc-main">
+        <header class="rc-head">
           <figure class="rc-img">${foodSlot(type, "food-img")}</figure>
           <div class="rc-intro">
             <h1 class="rc-title" id="recipe-title">
               ${ko(name.ko, "span", "rc-title-main")}
               <span class="rc-title-es">${esc(name.es)}</span>
             </h1>
-            ${D.recipeNote ? `<p class="rc-note">${kf(D.recipeNote)}</p>` : ""}
-            <div class="rc-lead">
-              ${r.intro ? r.intro.map((p) => `<p>${kf(p)}</p>`).join("") : `<p>${kf(t.food.blurb)}</p>`}
-            </div>
+            <p class="rc-desc">${kf(r.intro || t.food.blurb)}</p>
             <dl class="rc-meta">
               <div>
                 <dt>${icon("clock")}${hd("조리 시간", "Tiempo")}</dt>
@@ -481,56 +502,87 @@
               </div>
               <div>
                 <dt>${icon("flame")}${hd("매움지수", "Picante")}</dt>
-                <dd><span class="rc-level"><span class="flames" role="img" aria-label="Nivel ${t.level} de 3">${flames}</span>${t.name}</span></dd>
+                <dd><span class="rc-level"><span class="flames" role="img" aria-label="Nivel ${t.level} de 3">${flames}</span>${t.name}</span>${ko(t.ko, "span", "rc-level-ko")}</dd>
               </div>
             </dl>
-            ${r.features ? `<p class="rc-features"><span class="rc-features-label">${hd("음식 특징", "Sabor")}</span>${kf(r.features)}</p>` : ""}
+            ${D.recipeNote ? `<p class="rc-note">${ko(D.recipeNote.ko)} · ${esc(D.recipeNote.es)}</p>` : ""}
           </div>
         </header>
 
-        <div class="rc-body">
-          <section class="rc-ing" aria-labelledby="h-ing">
-            <h2 id="h-ing">${hd("재료", "Ingredientes")}</h2>
-            ${r.ingredients ? r.ingredients.map((g) => `
-              <div class="ing-group">
-                <h3>${hd(g.group.ko, g.group.es)}</h3>
-                <ul class="ing-list">${g.items.map((x) => `<li>${kf(x)}</li>`).join("")}</ul>
-              </div>`).join("") : TBD}
-          </section>
+        <section class="rc-sec rc-ing" aria-labelledby="h-ing">
+          <h2 id="h-ing">${hd("재료", "Ingredientes")}</h2>
+          ${r.ingredients ? r.ingredients.map((g) => `
+            <div class="ing-group">
+              <h3>${hd(g.group.ko, g.group.es)}</h3>
+              <ul class="ing-table">${ingredientRows(g.items)}</ul>
+            </div>`).join("") : TBD}
+        </section>
 
-          <section class="rc-steps" aria-labelledby="h-steps">
-            <h2 id="h-steps">${hd("조리 방법", "Preparación")}</h2>
-            ${r.steps ? `<ol class="step-list">${r.steps.map((x) => `
-              <li>
+        <section class="rc-sec rc-steps" aria-labelledby="h-steps">
+          <h2 id="h-steps">${hd("조리 방법", "Preparación")}</h2>
+          ${r.steps ? `<ol class="step-list">${r.steps.map((x, i) => `
+            <li>
+              <div class="step-head">
                 <h3 class="step-title">${hd(x.title.ko, x.title.es)}</h3>
-                <p>${kf(x)}</p>
-              </li>`).join("")}</ol>` : TBD}
-          </section>
-        </div>
+                ${stepTip(x, i)}
+              </div>
+              <p>${kf(x)}</p>
+            </li>`).join("")}</ol>` : TBD}
+        </section>
+      </article>
 
-        <div class="rc-extra">
-          <section class="rc-tips" aria-labelledby="h-tips">
-            <h2 id="h-tips">${hd("뜨끈의 조리 팁", "Consejos de TTEUKKEUN")}</h2>
-            ${r.tips ? `<ul class="tip-list">${r.tips.map((x) => `<li>${kf(x)}</li>`).join("")}</ul>` : TBD}
-          </section>
-          <section class="rc-pair" aria-labelledby="h-pair">
-            <h2 id="h-pair">${icon("cup")}${hd("음료 페어링", "Maridaje")}</h2>
-            ${r.pairing ? `
-              ${pairImg ? `<img class="pair-img" src="${esc(pairImg)}" alt="${esc(r.pairing.name)}" decoding="async">` : ""}
+      <section class="rc-card rc-pair" aria-labelledby="h-pair">
+        <h2 id="h-pair">${hd("음료 페어링", "Maridaje")}</h2>
+        ${r.pairing ? `
+          <div class="pair-grid">
+            <figure class="pair-img">${pairImg
+              ? `<img src="${esc(pairImg)}" alt="${esc(r.pairing.name)}" decoding="async">`
+              : `<span class="food-ph">${icon("image")}<span>${esc(r.pairing.name)}</span><small>foto en camino</small></span>`}</figure>
+            <div class="pair-text">
               <p class="pair-name">${esc(r.pairing.name)}</p>
-              <p class="pair-desc">${kf(r.pairing)}</p>` : TBD}
-          </section>
-        </div>
+              <p class="pair-desc">${kf(r.pairing)}</p>
+            </div>
+          </div>` : TBD}
+      </section>
 
-        <footer class="rc-foot">
-          <button class="btn btn-ghost" type="button" data-restart>
-            ${icon("refresh")}<span class="btn-label">Repetir el test</span>${ko("테스트 다시 하기", "span", "btn-sub")}
-          </button>
-          <p class="signoff"><span>TTEUKKEUN</span> — ¡Que hierva el sabor!</p>
-        </footer>
-      </article>`;
+      <div class="rc-foot">
+        <button class="btn btn-paper" type="button" data-restart>
+          ${icon("refresh")}<span class="btn-label">Repetir el test</span>${ko("테스트 다시 하기", "span", "btn-sub")}
+        </button>
+      </div>`;
     renderLogos();
   }
+
+  /* step tips: hover shows (CSS), click/tap pins open, Esc / outside tap closes */
+  function closeTips(except) {
+    document.querySelectorAll(".tip.is-open").forEach((t) => {
+      if (t === except) return;
+      t.classList.remove("is-open");
+      t.querySelector(".tip-btn").setAttribute("aria-expanded", "false");
+    });
+  }
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest(".tip-btn");
+    if (btn) {
+      const tip = btn.parentElement;
+      const open = !tip.classList.contains("is-open");
+      closeTips(tip);
+      tip.classList.toggle("is-open", open);
+      btn.setAttribute("aria-expanded", String(open));
+      return;
+    }
+    if (!e.target.closest(".tip-pop")) closeTips();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    closeTips();
+    const focused = document.activeElement && document.activeElement.closest(".tip");
+    if (focused) focused.classList.add("is-dismissed");   // keep focus, hide the tip
+  });
+  document.addEventListener("focusout", (e) => {
+    const tip = e.target.closest && e.target.closest(".tip");
+    if (tip) tip.classList.remove("is-dismissed");
+  });
 
   document.addEventListener("click", (e) => {
     if (e.target.closest("[data-restart]")) {
