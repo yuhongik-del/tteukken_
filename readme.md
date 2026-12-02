@@ -17,7 +17,7 @@ python3 -m http.server 8000
 ## 파일 구조
 ```
 index.html          화면 골격 + 아이콘 SVG
-css/fonts.css       폰트(사이트에 포함) — Bagel Fat One(제목) · Fira Sans Condensed(퀴즈 질문) · Noto Sans / Noto Sans KR(본문)
+css/fonts.css       폰트(사이트에 포함) — Bagel Fat One(제목) · Noto Sans / Noto Sans KR(본문·퀴즈)
 css/style.css       디자인 시스템 (토큰 → 컴포넌트 → 화면 → 모션)
 js/data.js          ★ 질문 · 결과 문구 · 레시피 · 이미지 경로 (여기만 수정)
 js/app.js           라우터 · 점수 계산 · 화면 렌더링 · 뚝배기 일러스트
