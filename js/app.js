@@ -22,6 +22,38 @@
   if (!D.config.showKorean) document.documentElement.classList.add("no-ko");
 
   /* ---------------------------------------------------------------------
+     TEXT SCALE CAP — some in-app browsers (e.g. Instagram on Android) blow
+     page text up with the phone's font-size setting, which CSS can't turn
+     off. Measure how much larger 1rem text renders than unscaled 16px text
+     (canvas is not scaled) and, above the cap, shrink the root size so text
+     grows at most `maxTextScale`. Normal browsers measure ~1.0: no change.
+     --------------------------------------------------------------------- */
+  function measureTextScale() {
+    try {
+      const word = "Hamburgefonstiv";
+      const probe = document.createElement("p");
+      probe.setAttribute("aria-hidden", "true");
+      probe.style.cssText = "position:absolute;left:0;top:0;width:100%;margin:0;visibility:hidden;pointer-events:none;font:400 1rem/1.5 sans-serif;letter-spacing:0;word-spacing:0";
+      probe.textContent = (word + " ").repeat(40);
+      const mark = document.createElement("span");
+      mark.textContent = word;
+      probe.appendChild(mark);
+      document.body.appendChild(probe);
+      const rendered = mark.getBoundingClientRect().width;
+      probe.remove();
+      const ctx = document.createElement("canvas").getContext("2d");
+      ctx.font = "400 16px sans-serif";
+      const base = ctx.measureText(word).width;
+      return base > 0 ? rendered / base : 1;
+    } catch (e) { return 1; }
+  }
+  const textScale = measureTextScale();
+  const maxScale = D.config.maxTextScale;
+  if (maxScale && textScale > maxScale + 0.02) {
+    document.documentElement.style.fontSize = (100 * maxScale / textScale).toFixed(2) + "%";
+  }
+
+  /* ---------------------------------------------------------------------
      STATE — answers[i] = 1 | 2 | 3 (A/B/C). Kept for the tab session so a
      refresh or the browser back button never loses progress.
      --------------------------------------------------------------------- */
@@ -52,6 +84,7 @@
   }
   // exposed for QA in the browser console
   window.TTK.score = { totalScore, typeForScore, get answers() { return answers.slice(); } };
+  window.TTK.textScale = textScale;
 
   /* ---------------------------------------------------------------------
      MARKUP HELPERS
@@ -242,6 +275,7 @@
       currentQ = i;
       locked = false;
       fitTitle($(".q-title", stage));
+      steadyStage();
       if (!firstPaint) $(".q-title", stage).focus({ preventScroll: true });
     };
 
@@ -288,7 +322,34 @@
     const fit = Math.floor(base * Math.min(1, (el.clientWidth - 1) / widest) * 10) / 10;
     el.style.fontSize = Math.max(fit, floor) + "px";
   }
-  const refit = () => { if (document.body.dataset.screen === "quiz") fitTitle($(".q-title", stage)); };
+  // Reserve the height of the tallest of the five questions so the card
+  // does not grow and shrink from one question to the next.
+  let steadyKey = "";
+  function steadyStage(force) {
+    const title = $(".q-title", stage);
+    const key = stage.clientWidth + "|" + (title ? title.style.fontSize : "");
+    if (!force && key === steadyKey) return;
+    steadyKey = key;
+    const probe = stage.cloneNode(false);
+    probe.removeAttribute("data-stage");
+    probe.removeAttribute("aria-live");
+    probe.setAttribute("aria-hidden", "true");
+    probe.style.cssText = `position:absolute;left:0;top:0;width:${stage.clientWidth}px;visibility:hidden;pointer-events:none;min-height:0`;
+    stage.parentElement.appendChild(probe);
+    let tallest = 0;
+    Q.forEach((q, i) => {
+      probe.innerHTML = questionHTML(i);
+      const t = $(".q-title", probe);
+      if (t && title) t.style.fontSize = title.style.fontSize;
+      tallest = Math.max(tallest, probe.getBoundingClientRect().height);
+    });
+    probe.remove();
+    stage.style.minHeight = Math.ceil(tallest) + "px";
+  }
+  const refit = () => {
+    if (document.body.dataset.screen === "quiz") { fitTitle($(".q-title", stage)); steadyStage(true); }
+    fitResultName();
+  };
   let refitTimer;
   window.addEventListener("resize", () => { clearTimeout(refitTimer); refitTimer = setTimeout(refit, 120); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
@@ -448,6 +509,19 @@
       </article>`;
     renderLogos();
     countUp(el);
+    fitResultName();
+  }
+
+  // PICANTE / MEDIO / SUAVE: shrink to the card width if it would overflow
+  function fitResultName() {
+    const n = $("#screen-result .r-name");
+    if (!n || n.offsetParent === null) return;
+    n.style.fontSize = "";
+    const avail = n.parentElement.clientWidth;
+    const range = document.createRange();
+    range.selectNodeContents(n);
+    const w = range.getBoundingClientRect().width;
+    if (w > avail) n.style.fontSize = (parseFloat(getComputedStyle(n).fontSize) * (avail - 2) / w).toFixed(1) + "px";
   }
 
   function countUp(root) {

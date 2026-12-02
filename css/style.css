@@ -377,7 +377,8 @@ html { scrollbar-color: var(--pot-rim) var(--paper-deep); }
 }
 .q-ko { margin-top: 6px; font-size: 1rem; font-weight: 700; color: var(--ink-soft); }
 
-.options { display: grid; gap: 14px; margin-top: 22px; }
+.options { display: grid; grid-auto-rows: 1fr; gap: 14px; margin-top: 22px; }  /* equal-height answers */
+.options li { display: flex; }
 .opt {
   position: relative;
   display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 18px;

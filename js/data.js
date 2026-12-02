@@ -7,6 +7,9 @@ window.TTK = {
   config: {
     // true: 스페인어 아래에 한국어를 함께 표시 / false: 스페인어만 표시
     showKorean: true,
+    // 휴대폰 글꼴 크기 설정 때문에 글자가 커지는 경우(예: 인스타그램 앱 안 브라우저),
+    // 최대 이 배율까지만 커지도록 제한합니다. 1이면 확대를 완전히 상쇄, null 이면 제한 없음.
+    maxTextScale: 1.15,
     // true: 퀴즈 카드 아래 뚝배기 일러스트 표시 / false: 숨김
     showQuizMascot: false,
   },
