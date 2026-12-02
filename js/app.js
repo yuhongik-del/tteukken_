@@ -47,11 +47,28 @@
       return base > 0 ? rendered / base : 1;
     } catch (e) { return 1; }
   }
-  const textScale = measureTextScale();
+  const BUILD = "2026-12-02.b";
   const maxScale = D.config.maxTextScale;
-  if (maxScale && textScale > maxScale + 0.02) {
-    document.documentElement.style.fontSize = (100 * maxScale / textScale).toFixed(2) + "%";
+  let rootFactor = 1;              // the root size we applied (1 = untouched)
+  let textScale = 1;               // how much the browser enlarges text
+  const scaleLog = [];
+  function applyTextCap(when) {
+    const measured = measureTextScale();
+    const scale = measured / rootFactor;
+    if (Math.abs(scale - textScale) > 0.02 || !scaleLog.length) {
+      textScale = scale;
+      const next = maxScale && scale > maxScale + 0.02 ? maxScale / scale : 1;
+      if (Math.abs(next - rootFactor) > 0.005) {
+        rootFactor = next;
+        document.documentElement.style.fontSize = next === 1 ? "" : (100 * next).toFixed(2) + "%";
+      }
+    }
+    scaleLog.push(`${when}:${scale.toFixed(2)}`);
+    if (scaleLog.length > 8) scaleLog.shift();
+    window.TTK.textScale = textScale;
+    return textScale;
   }
+  applyTextCap("start");
 
   /* ---------------------------------------------------------------------
      STATE — answers[i] = 1 | 2 | 3 (A/B/C). Kept for the tab session so a
@@ -84,7 +101,6 @@
   }
   // exposed for QA in the browser console
   window.TTK.score = { totalScore, typeForScore, get answers() { return answers.slice(); } };
-  window.TTK.textScale = textScale;
 
   /* ---------------------------------------------------------------------
      MARKUP HELPERS
@@ -346,13 +362,19 @@
     probe.remove();
     stage.style.minHeight = Math.ceil(tallest) + "px";
   }
-  const refit = () => {
+  const refit = (when = "refit") => {
+    applyTextCap(when);
     if (document.body.dataset.screen === "quiz") { fitTitle($(".q-title", stage)); steadyStage(true); }
     fitResultName();
+    showDebug();
   };
+  // in-app browsers may enlarge text only after the first layout: check again
+  // once things have painted
+  const refitSoon = (when) => requestAnimationFrame(() => setTimeout(() => refit(when), 60));
+  window.addEventListener("load", () => { refitSoon("load"); setTimeout(() => refit("load+1s"), 1000); });
   let refitTimer;
-  window.addEventListener("resize", () => { clearTimeout(refitTimer); refitTimer = setTimeout(refit, 120); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
+  window.addEventListener("resize", () => { clearTimeout(refitTimer); refitTimer = setTimeout(() => refit("resize"), 120); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => refit("fonts"));
 
   function fade(el) {
     el.animate && el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: "ease-out" });
@@ -510,6 +532,30 @@
     renderLogos();
     countUp(el);
     fitResultName();
+    refitSoon("result");
+  }
+
+  // ?debug — on-screen readout to diagnose in-app browsers
+  const DEBUG = /[?&]debug\b/.test(location.search);
+  function showDebug() {
+    if (!DEBUG) return;
+    let box = document.getElementById("ttk-debug");
+    if (!box) {
+      box = document.createElement("pre");
+      box.id = "ttk-debug";
+      box.style.cssText = "position:fixed;left:6px;bottom:6px;z-index:999;max-width:calc(100% - 12px);margin:0;padding:6px 8px;background:rgba(0,0,0,.82);color:#fff;font:11px/1.35 monospace;white-space:pre-wrap;border-radius:6px;pointer-events:none";
+      document.body.appendChild(box);
+    }
+    const q = (s) => document.querySelector(".screen:not([hidden]) " + s);
+    const px = (el) => el ? getComputedStyle(el).fontSize : "-";
+    const w = (el) => { if (!el) return "-"; const r = document.createRange(); r.selectNodeContents(el); return Math.round(r.getBoundingClientRect().width) + "/" + el.parentElement.clientWidth; };
+    box.textContent = [
+      `build ${BUILD}  vw ${innerWidth}  dpr ${devicePixelRatio}`,
+      `textScale ${textScale.toFixed(3)}  root ${getComputedStyle(document.documentElement).fontSize}  cap ${maxScale}`,
+      `log ${scaleLog.join(" ")}`,
+      `r-name ${px(q(".r-name"))} w ${w(q(".r-name"))}  r-tag ${px(q(".r-tag"))}  p ${px(q("p"))}`,
+      navigator.userAgent.slice(0, 160),
+    ].join("\n");
   }
 
   // PICANTE / MEDIO / SUAVE: shrink to the card width if it would overflow
@@ -786,6 +832,6 @@
 
   renderLogos();
   renderHero();
-  window.addEventListener("hashchange", route);
+  window.addEventListener("hashchange", () => { route(); refitSoon("route"); });
   route();
 })();
