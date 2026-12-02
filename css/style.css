@@ -104,6 +104,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 12px; }
 body[data-heat="picante"] .r-sheet :focus-visible,
 .q-stage :focus-visible { outline-color: var(--ink); }
+.q-title.is-fitting { white-space: nowrap; }
 .q-title:focus-visible, .r-type:focus-visible, .rc-title:focus-visible { outline: none; }
 
 html { scrollbar-color: var(--pot-rim) var(--paper-deep); }
@@ -370,7 +371,8 @@ html { scrollbar-color: var(--pot-rim) var(--paper-deep); }
   font-family: var(--f-body); font-weight: 800;
   font-size: clamp(1.75rem, 1.35rem + 1.6vw, 2.375rem);
   line-height: 1.08;
-  letter-spacing: .01em;
+  letter-spacing: -.015em;
+  font-stretch: 75%;            /* condensed Noto Sans, like the wireframe's condensed headline */
   text-wrap: balance;
 }
 .q-ko { margin-top: 6px; font-size: 1rem; font-weight: 700; color: var(--ink-soft); }
@@ -904,7 +906,7 @@ body[data-screen="start"] .start-copy > :nth-child(5) { animation-delay: .22s; }
 
   /* quiz */
   .quiz { padding-top: 16px; padding-bottom: 16px; }
-  .quiz-card { padding: 18px 16px 6px; }
+  .quiz-card { padding: 18px 14px 6px; }
   .quiz-count { font-size: 1rem; }
   .q-stage { padding-top: 20px; }
   .q-title { font-size: clamp(1.375rem, 1.1rem + 1.4vw, 1.75rem); }

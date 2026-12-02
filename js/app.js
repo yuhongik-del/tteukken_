@@ -241,6 +241,7 @@
       setProgress(i, !!answers[i]);
       currentQ = i;
       locked = false;
+      fitTitle($(".q-title", stage));
       if (!firstPaint) $(".q-title", stage).focus({ preventScroll: true });
     };
 
@@ -263,6 +264,34 @@
       );
     };
   }
+
+  // Keep every question on one line with ONE shared size: find the size at
+  // which the longest of the five questions fits the card, use it for all,
+  // but never go below ~the answer text size (beyond that, long ones wrap).
+  function fitTitle(el) {
+    if (!el) return;
+    const text = el.textContent;
+    el.style.fontSize = "";
+    el.classList.add("is-fitting");
+    const base = parseFloat(getComputedStyle(el).fontSize);
+    const range = document.createRange();
+    let widest = 0;
+    Q.forEach((q) => {
+      el.textContent = q.es;
+      range.selectNodeContents(el);
+      widest = Math.max(widest, range.getBoundingClientRect().width);
+    });
+    el.textContent = text;
+    el.classList.remove("is-fitting");
+    const opt = $(".opt-es", stage);
+    const floor = (opt ? parseFloat(getComputedStyle(opt).fontSize) : 16) * 0.96;
+    const fit = Math.floor(base * Math.min(1, (el.clientWidth - 1) / widest) * 10) / 10;
+    el.style.fontSize = Math.max(fit, floor) + "px";
+  }
+  const refit = () => { if (document.body.dataset.screen === "quiz") fitTitle($(".q-title", stage)); };
+  let refitTimer;
+  window.addEventListener("resize", () => { clearTimeout(refitTimer); refitTimer = setTimeout(refit, 120); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
 
   function fade(el) {
     el.animate && el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: "ease-out" });
