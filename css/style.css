@@ -581,7 +581,8 @@ body[data-heat="suave"] .r-name { color: var(--brown); text-shadow: .05em .04em 
 .r-actions .btn { width: 100%; }
 
 /* food image + placeholder */
-.food-img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; }
+/* food art: square transparent illustration, shown whole (never cropped) */
+.food-img { display: block; width: min(100%, 440px); margin-inline: auto; aspect-ratio: 1; object-fit: contain; }
 .food-ph {
   display: grid; place-items: center; align-content: center; gap: 6px;
   width: 100%; aspect-ratio: 4 / 3;
@@ -663,6 +664,7 @@ body[data-screen="result"] .r-heat > * { animation: rise 2.8s ease-in-out calc(v
 /* head: what it is, how hot, how long */
 .rc-head { display: grid; gap: 22px; }
 .rc-img .food-img, .rc-img .food-ph { aspect-ratio: 1; }
+.rc-img .food-img { width: 100%; }
 .rc-title {
   font-family: var(--f-display); font-weight: 400;
   font-size: clamp(1.75rem, 1.25rem + 2.2vw, 2.75rem);
