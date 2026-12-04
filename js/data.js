@@ -44,7 +44,7 @@ window.TTK = {
     heroImageWebp: "assets/hero/start-pot.webp",
     heroImageStill: "assets/hero/start-pot-still.webp",
     quizMascot: "",                 // 퀴즈 카드 아래 반응하는 캐릭터 (투명 배경)
-    food: {                         // 결과 · 레시피 상단 음식 일러스트 (정사각형 1200×1200, 투명 배경)
+    food: {                         // 결과 · 레시피 상단 음식 일러스트 (정사각형 1200×1200, 투명 배경 · 원본 PNG를 무손실 WebP로 변환)
       suave: "",                    // 예: "assets/food/food-suave.webp"
       medio: "",
       picante: "assets/food/food-picante.webp",
