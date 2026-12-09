@@ -815,6 +815,10 @@ body[data-screen="result"] .r-heat > * { animation: rise 2.8s ease-in-out calc(v
 .pair-desc { margin-top: 10px; max-width: 44ch; }
 .pair-desc .kf-ko { font-weight: 600; line-height: 1.6; }
 .pair-desc .kf-es { margin-top: 4px; font-size: .9375rem; line-height: 1.55; }
+@media (max-width: 899px) {
+  .pair-grid { justify-items: center; text-align: center; }
+  .pair-desc { margin-inline: auto; }
+}
 
 /* restart, on the field like the wireframe */
 .rc-foot { display: flex; justify-content: center; margin-top: 32px; }
