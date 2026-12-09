@@ -810,7 +810,10 @@ body[data-screen="result"] .r-heat > * { animation: rise 2.8s ease-in-out calc(v
 .pair-img { width: min(100%, 220px); }
 .pair-img img, .pair-img .food-ph { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 20px; }
 /* drink art has a white ground: multiply lets the paper card show through */
-.pair-img img { mix-blend-mode: multiply; border-radius: 0; }
+.pair-img { position: relative; }
+.pair-img img { position: relative; mix-blend-mode: multiply; border-radius: 0; }
+/* halftone dot shadow under the glass, same language as the start-page pot */
+.pair-shadow { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: var(--brown); opacity: .5; }
 .pair-name { font-family: var(--f-display); font-size: clamp(1.4rem, 1.1rem + 1vw, 1.875rem); line-height: 1.1; }
 .pair-desc { margin-top: 10px; max-width: 44ch; }
 .pair-desc .kf-ko { font-weight: 600; line-height: 1.6; }
