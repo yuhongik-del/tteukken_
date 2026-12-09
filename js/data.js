@@ -30,10 +30,10 @@ window.TTK = {
       medio: "Polpol abrazando un chorizo — 초리조를 안은 폴폴이",
       picante: "Polpol rojo con un tenedor — 포크를 든 빨간 폴폴이",
     },
-    pairing: {                      // 음료 페어링 이미지 (추후 제공 — 비어 있으면 표시하지 않음)
-      suave: "",
-      medio: "",
-      picante: "",
+    pairing: {                      // 음료 페어링 일러스트 (800×800 무손실 WebP · 원본 3334px PNG는 assets/pairing/originals)
+      suave: "assets/pairing/pairing-suave.webp",
+      medio: "assets/pairing/pairing-medio.webp",
+      picante: "assets/pairing/pairing-picante.webp",
     },
     // 시작 화면 메인 일러스트 (1000×1100 PNG 151프레임 · 30fps, 투명 배경)
     //   heroImageWebp  애니메이션 WebP (압축 80, 5.3MB) — 기본으로 사용
@@ -45,7 +45,7 @@ window.TTK = {
     heroImageStill: "assets/hero/start-pot-still.webp",
     quizMascot: "",                 // 퀴즈 카드 아래 반응하는 캐릭터 (투명 배경)
     food: {                         // 결과 · 레시피 상단 음식 일러스트 (정사각형 1200×1200, 투명 배경 · 원본 PNG를 무손실 WebP로 변환)
-      suave: "",                    // 예: "assets/food/food-suave.webp"
+      suave: "assets/food/food-suave.webp",
       medio: "assets/food/food-medio.webp",
       picante: "assets/food/food-picante.webp",
     },
