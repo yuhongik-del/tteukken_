@@ -190,13 +190,13 @@
     // (+4) every stroke stays ≥10px above the heads.
     [112, 106, 88], [250, 78, 56], [388, 100, 86],
   ];
-  function halftoneShadow(cx = 250, cy = 487, rx = 168, ry = 21, step = 6.5, rMax = 2.9) {
+  function halftoneShadow(cx = 250, cy = 487, rx = 168, ry = 21, step = 6.5) {
     let dots = "";
     for (let row = 0, y = cy - ry; y <= cy + ry; y += step * 0.866, row++) {
       for (let x = cx - rx + (row % 2 ? step / 2 : 0); x <= cx + rx; x += step) {
         const d = Math.hypot((x - cx) / rx, (y - cy) / ry);
         if (d >= 1) continue;
-        const r = rMax * Math.pow(1 - d * d, 0.75);
+        const r = 2.9 * Math.pow(1 - d * d, 0.75);
         if (r > 0.45) dots += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}"/>`;
       }
     }
@@ -685,7 +685,7 @@
         ${r.pairing ? `
           <div class="pair-grid">
             <figure class="pair-img">${pairImg
-              ? `<svg class="pair-shadow" viewBox="0 0 220 220" aria-hidden="true">${halftoneShadow(118, 205, 78, 13, 4, 2.1)}</svg><img src="${esc(pairImg)}" alt="${esc(r.pairing.name)}" decoding="async">`
+              ? `<img src="${esc(pairImg)}" alt="${esc(r.pairing.name)}" decoding="async">`
               : `<span class="food-ph">${icon("image")}<span>${esc(r.pairing.name)}</span><small>foto en camino</small></span>`}</figure>
             <div class="pair-text">
               <p class="pair-name">${esc(r.pairing.name)}</p>
