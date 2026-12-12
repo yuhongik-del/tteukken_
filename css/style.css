@@ -367,9 +367,10 @@ html { scrollbar-color: var(--pot-rim) var(--paper-deep); }
   .start-sub { font-size: 1.25rem; max-width: 31ch; }
   .start-sub-ko { font-size: .9375rem; }
 
-  .start-actions { margin-top: 32px; align-self: flex-start; }
+  /* time sits beside the button, as before */
+  .start-actions { margin-top: 32px; align-self: flex-start; flex-direction: row; align-items: center; gap: 24px; }
   .start-actions .btn { width: auto; min-height: 64px; }
-  .start-meta { font-size: .875rem; }
+  .start-meta { font-size: .9375rem; }
 
   .signoff { text-align: left; padding-top: 0; }
 }
