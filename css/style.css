@@ -282,10 +282,10 @@ html { scrollbar-color: var(--pot-rim) var(--paper-deep); }
   line-height: 1.06;
   letter-spacing: .01em;
   color: var(--ink);
-  text-shadow: .045em .035em 0 color-mix(in srgb, var(--orange) 85%, transparent);
+  text-shadow: .07em .055em 0 var(--orange);           /* deeper offset: the title outweighs the button */
 }
-/* phrases never split inside. Phones: "¿Qué nivel de picante / tienes hoy?"
-   (the first line holds two phrases); PC: one phrase per line. */
+/* phrases never split inside. Phones and PC stack one phrase per line
+   (¿Qué nivel / de picante / tienes hoy?); tablets fit two lines. */
 .start-title-line { display: inline-block; }
 .start-title-ko {
   margin-top: 8px;
@@ -327,14 +327,17 @@ html { scrollbar-color: var(--pot-rim) var(--paper-deep); }
    Text, button and time stay one group. */
 @media (max-width: 599px) {
   .start-grid { flex: 0 0 auto; padding-top: 4px; padding-bottom: 0; }
-  .start-visual { width: min(100%, 340px, 37svh * .91); }
+  .start-visual { width: min(100%, 340px, 31svh * .91); }
+  /* three stacked phrases, as on PC: the title is the heaviest type mass */
+  .start-title { font-size: 2.75rem; line-height: 1.02; }
+  .start-title-line { display: block; }
   .start-body { margin-top: clamp(16px, 2.6svh, 24px); }
   .start-actions { margin-top: clamp(20px, 3svh, 28px); }
   .start .signoff { margin-top: clamp(24px, 5svh, 48px); }
 }
 /* short phones (≈ 667px tall): keep button and time on the first screen */
 @media (max-width: 599px) and (max-height: 700px) {
-  .start-visual { width: min(100%, 340px, 32svh * .91); }
+  .start-visual { width: min(100%, 340px, 29svh * .91); }
 }
 @media (min-width: 600px) and (max-width: 899px) {
   .start-visual { width: min(100%, 380px, 36svh * .91); margin-bottom: -3%; }
