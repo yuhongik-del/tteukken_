@@ -17,6 +17,7 @@
   /* derived (same inks, mixed like overprinted riso) */
   --ink: var(--brown);
   --ink-soft: #6B4A36;                                       /* 7.0:1 on cream */
+  --ink-ko: #80614E;                                         /* Korean under Spanish: 5.2:1 on cream */
   --paper: var(--cream);
   --paper-deep: #F8E6DB;
   --pot: #3A2314;
@@ -296,7 +297,7 @@ html { scrollbar-color: var(--pot-rim) var(--paper-deep); }
 
 .start-body { margin-top: 20px; }
 .start-sub { font-size: 1.0625rem; font-weight: 600; line-height: 1.45; max-width: 30ch; text-wrap: pretty; }
-.start-sub-ko { margin-top: 6px; font-size: .875rem; line-height: 1.5; color: var(--ink-soft); }
+.start-sub-ko { margin-top: 6px; font-size: .875rem; line-height: 1.5; color: var(--ink-ko); }
 
 /* button + time read as one unit: the time is the button's caption */
 .start-actions { margin-top: 24px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
@@ -307,7 +308,7 @@ html { scrollbar-color: var(--pot-rim) var(--paper-deep); }
   column-gap: 6px; row-gap: 1px;
   font-size: .8125rem; font-weight: 600; line-height: 1.4; color: var(--ink-soft);
 }
-.start-meta-ko { grid-column: 2; font-weight: 500; }
+.start-meta-ko { grid-column: 2; font-weight: 500; color: var(--ink-ko); }
 
 .signoff { padding: 16px var(--gutter) 20px; text-align: center; font-size: .8125rem; font-weight: 600; color: var(--ink-soft); }
 .signoff span { font-family: var(--f-display); font-weight: 400; color: var(--ink); letter-spacing: .02em; }
@@ -421,7 +422,7 @@ html { scrollbar-color: var(--pot-rim) var(--paper-deep); }
   font-stretch: 75%;            /* condensed Noto Sans, like the wireframe's condensed headline */
   text-wrap: balance;
 }
-.q-ko { margin-top: 6px; font-size: 1rem; font-weight: 700; color: var(--ink-soft); }
+.q-ko { margin-top: 6px; font-size: 1rem; font-weight: 700; color: var(--ink-ko); }
 
 .options { display: grid; grid-auto-rows: 1fr; gap: 14px; margin-top: 22px; }  /* equal-height answers */
 .options li { display: flex; }
@@ -447,7 +448,7 @@ html { scrollbar-color: var(--pot-rim) var(--paper-deep); }
 }
 .opt-text { display: flex; flex-direction: column; gap: 3px; }
 .opt-es { font-weight: 600; font-size: 1.1875rem; line-height: 1.32; }
-.opt-ko { font-size: .875rem; font-weight: 500; line-height: 1.4; color: var(--ink-soft); transition: color .18s ease; }
+.opt-ko { font-size: .875rem; font-weight: 500; line-height: 1.4; color: var(--ink-ko); transition: color .18s ease; }
 
 @media (hover: hover) {
   .opt:hover { border-color: var(--ink); }
@@ -557,7 +558,7 @@ html { scrollbar-color: var(--pot-rim) var(--paper-deep); }
 body[data-heat="suave"] .r-name { color: var(--brown); text-shadow: .05em .04em 0 var(--suave); }
 .r-ko { font-family: var(--f-display); font-weight: 400; font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem); color: var(--ink); }
 .r-tag { margin-top: 24px; font-weight: 800; font-size: clamp(1.4rem, 1.1rem + 1.2vw, 1.875rem); line-height: 1.25; text-wrap: balance; max-width: 22ch; }
-.r-tag-ko { margin-top: 4px; font-weight: 700; font-size: 1.0625rem; line-height: 1.6; color: var(--ink-soft); }
+.r-tag-ko { margin-top: 4px; font-weight: 700; font-size: 1.0625rem; line-height: 1.6; color: var(--ink-ko); }
 
 .r-level { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-weight: 700; font-size: 1rem; }
 .r-score { font-variant-numeric: tabular-nums; }
@@ -607,7 +608,7 @@ body[data-heat="suave"] .r-name { color: var(--brown); text-shadow: .05em .04em 
 .r-heat--suave path { fill: none; stroke: var(--suave); stroke-width: 6; stroke-linecap: round; }
 
 .r-desc p { font-size: 1.1875rem; line-height: 1.7; max-width: 40ch; text-wrap: pretty; }
-.r-desc p[lang="ko"] { margin-top: 6px; font-size: 1rem; line-height: 1.75; color: var(--ink-soft); }
+.r-desc p[lang="ko"] { margin-top: 6px; font-size: 1rem; line-height: 1.75; color: var(--ink-ko); }
 
 .r-food {
   border-top: 3px dotted color-mix(in srgb, var(--ink) 40%, transparent);
@@ -622,7 +623,7 @@ body[data-heat="suave"] .r-name { color: var(--brown); text-shadow: .05em .04em 
 .r-food-img { grid-area: img; }
 .r-food-text { grid-area: text; }
 .r-food-text p { max-width: 44ch; line-height: 1.7; }
-.r-food-text p[lang="ko"] { margin-top: 4px; font-size: .9375rem; line-height: 1.75; color: var(--ink-soft); }
+.r-food-text p[lang="ko"] { margin-top: 4px; font-size: .9375rem; line-height: 1.75; color: var(--ink-ko); }
 .r-actions { grid-area: actions; display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
 .r-actions .btn { width: 100%; }
 
