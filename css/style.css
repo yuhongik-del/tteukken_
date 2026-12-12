@@ -380,10 +380,15 @@ html { scrollbar-color: var(--pot-rim) var(--paper-deep); }
 .quiz {
   display: flex; flex-direction: column; align-items: center;
   padding: 28px var(--gutter) 24px;
+  /* card sits a little above the middle of the screen (optical centre):
+     spare height splits 2 : 3 above / below. The card keeps one height for
+     all five questions, so it does not move between questions. */
   background-color: var(--field);
   background-image: radial-gradient(circle, rgba(51, 30, 17, .09) 1.3px, transparent 1.7px);
   background-size: 9px 9px;
 }
+.quiz::before { content: ""; flex: 2 1 0; }
+.quiz::after { content: ""; flex: 3 1 0; }
 .quiz-card {
   width: 100%; max-width: 600px;
   background: var(--paper);
