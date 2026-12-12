@@ -281,8 +281,8 @@ html { scrollbar-color: var(--pot-rim) var(--paper-deep); }
   font-size: min(2.125rem, 9.2cqi);                    /* "¿Qué nivel de picante" ≈ 9.7em wide */
   line-height: 1.06;
   letter-spacing: .01em;
-  color: var(--ink);
-  text-shadow: .045em .035em 0 color-mix(in srgb, var(--orange) 85%, transparent);
+  color: var(--orange);                                 /* orange face, brown offset */
+  text-shadow: .045em .035em 0 var(--brown);
 }
 /* phrases never split inside. Phones: "¿Qué nivel de picante / tienes hoy?"
    (the first line holds two phrases); PC: one phrase per line. */
