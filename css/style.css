@@ -448,7 +448,7 @@ html { scrollbar-color: var(--pot-rim) var(--paper-deep); }
 }
 .opt-text { display: flex; flex-direction: column; gap: 3px; }
 .opt-es { font-weight: 600; font-size: 1.1875rem; line-height: 1.32; }
-.opt-ko { font-size: .875rem; font-weight: 500; line-height: 1.4; color: var(--ink-ko); transition: color .18s ease; }
+.opt-ko { font-size: .875rem; font-weight: 500; line-height: 1.4; color: #7A5A47; /* a step darker: answer cards are tinted (4.7:1) */ transition: color .18s ease; }
 
 @media (hover: hover) {
   .opt:hover { border-color: var(--ink); }
