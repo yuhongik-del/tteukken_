@@ -4,14 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>TTEUKKEUN · ¿Qué nivel de picante tienes hoy?</title>
-  <meta name="description" content="Test de picante de TTEUKKEUN (뜨끈): descubre qué plato en ttukbaegi va contigo hoy. 오늘 내 기분에 딱 맞는 뚝배기 요리를 찾아보세요.">
+  <meta name="description" content="Test de picante de TTEUKKEUN (뜨끈): descubre qué plato de ttukbaegi va mejor contigo hoy. 오늘 내 기분에 딱 맞는 뚝배기 요리를 찾아보세요.">
   <meta name="theme-color" content="#FEF5F0">
   <meta property="og:title" content="TTEUKKEUN · ¿Qué nivel de picante tienes hoy?">
-  <meta property="og:description" content="¡Descubre qué plato en ttukbaegi va contigo hoy!">
+  <meta property="og:description" content="¡Descubre qué plato de ttukbaegi va mejor contigo hoy!">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <!-- Bagel Fat One latin slice: titles and buttons, fetched before the CSS asks for it -->
   <link rel="preload" href="assets/fonts/bagel/bagel-091.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- the eight Korean glyphs of the start subtitle "오늘의 매움지수는?" (4 KB) -->
+  <link rel="preload" href="assets/fonts/bagel/bagel-ko-start.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -30,11 +32,13 @@
         <div class="start-visual" data-hero-pot aria-hidden="true"></div>
 
         <div class="start-copy">
-          <h1 class="start-title" id="start-title">¿Qué nivel de picante tienes hoy?</h1>
+          <h1 class="start-title" id="start-title"><span class="start-title-line">¿Qué nivel de picante</span> <span class="start-title-line">tienes hoy?</span></h1>
           <p class="start-title-ko" lang="ko" data-ko>오늘의 매움지수는?</p>
 
-          <p class="start-sub">¡Descubre qué plato en ttukbaegi va contigo hoy!</p>
-          <p class="start-sub-ko" lang="ko" data-ko>오늘 내 기분에 딱 맞는 뚝배기 요리를 찾아보세요!</p>
+          <div class="start-body">
+            <p class="start-sub">¡Descubre qué plato de ttukbaegi va mejor contigo hoy!</p>
+            <p class="start-sub-ko" lang="ko" data-ko>오늘 내 기분에 딱 맞는 뚝배기 요리를 찾아보세요!</p>
+          </div>
 
           <div class="start-actions">
             <a class="btn btn-primary" href="#/test/1" data-start>

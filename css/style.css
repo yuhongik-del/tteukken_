@@ -99,7 +99,7 @@ a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 2px
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 [hidden] { display: none !important; }
 
-::selection { background: var(--orange); color: var(--brown); }
+::selection { background: var(--brown); color: var(--paper); text-shadow: none; }
 :focus { outline: none; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 12px; }
 body[data-heat="picante"] .r-sheet :focus-visible,
@@ -257,55 +257,86 @@ html { scrollbar-color: var(--pot-rim) var(--paper-deep); }
   100% { opacity: 0; transform: translateY(-22px) scaleY(1.05); }
 }
 
-/* ---------- 7. START ----------------------------------------------------- */
+/* ---------- 7. START -----------------------------------------------------
+   Reading order: title → pot → Spanish line → start button → time.
+   Spacing steps: 8 (title↔subtitle) · 6 (es↔ko) · 24–36 (between groups). */
 .start { display: flex; flex-direction: column; background: var(--paper); }
 .start-grid {
   flex: 1;
-  display: flex; flex-direction: column;
-  gap: 8px;
-  padding: 8px var(--gutter) 24px;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 8px var(--gutter) 8px;
 }
 .start-visual {
   position: relative;
   width: min(100%, 320px, 40svh * .91);
-  margin: 12px auto 0;
+  margin: 0 auto;
 }
 
-.start-copy { display: flex; flex-direction: column; max-width: 34rem; margin-inline: auto; width: 100%; }
+.start-copy { display: flex; flex-direction: column; max-width: 34rem; margin-inline: auto; width: 100%; container-type: inline-size; }
 .start-title {
   font-family: var(--f-display);
   font-weight: 400;
-  font-size: clamp(2.25rem, 1.3rem + 4.4vw, 4.6rem);
-  line-height: 1.02;
+  font-size: clamp(1.6rem, 8.2vw, 2.25rem);           /* fallback without container units */
+  font-size: min(2.125rem, 9.2cqi);                    /* "¿Qué nivel de picante" ≈ 9.7em wide */
+  line-height: 1.06;
   letter-spacing: .01em;
-  text-wrap: balance;
   color: var(--ink);
   text-shadow: .045em .035em 0 color-mix(in srgb, var(--orange) 85%, transparent);
 }
+/* two phrases, each kept whole: "¿Qué nivel de picante / tienes hoy?" */
+.start-title-line { display: inline-block; }
 .start-title-ko {
-  margin-top: 12px;
+  margin-top: 8px;
   font-family: var(--f-display);
-  font-size: clamp(1.4rem, 1rem + 1.6vw, 2.1rem);
-  line-height: 1.15;
+  font-size: clamp(1.125rem, .95rem + 1vw, 1.375rem);
+  line-height: 1.2;
   color: color-mix(in srgb, var(--orange) 86%, var(--brown));
 }
-.start-sub { margin-top: 20px; font-size: 1.1875rem; font-weight: 600; line-height: 1.4; max-width: 30ch; text-wrap: pretty; }
-.start-sub-ko { margin-top: 4px; font-size: 1rem; color: var(--ink-soft); }
 
-.start-actions { margin-top: 28px; display: flex; flex-direction: column; gap: 14px; }
-.start-actions .btn { width: 100%; }
-.start-meta { display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; row-gap: 2px; font-size: .9375rem; font-weight: 600; color: var(--ink-soft); justify-content: center; }
+.start-body { margin-top: 20px; }
+.start-sub { font-size: 1.0625rem; font-weight: 600; line-height: 1.45; max-width: 30ch; text-wrap: pretty; }
+.start-sub-ko { margin-top: 6px; font-size: .875rem; line-height: 1.5; color: var(--ink-soft); }
+
+/* button + time read as one unit: the time is the button's caption */
+.start-actions { margin-top: 24px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.start-actions .btn { width: 100%; min-height: 58px; }
+.start-meta {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  column-gap: 6px; row-gap: 2px;
+  font-size: .8125rem; font-weight: 600; color: var(--ink-soft);
+}
 .start-meta-ko { font-weight: 500; }
-.start-meta-ko::before { content: "·"; margin-right: 8px; }
+.start-meta-ko::before { content: "·"; margin-right: 6px; }
 
-.signoff { padding: 20px var(--gutter) 28px; text-align: center; font-size: .875rem; font-weight: 600; color: var(--ink-soft); }
+.signoff { padding: 16px var(--gutter) 20px; text-align: center; font-size: .8125rem; font-weight: 600; color: var(--ink-soft); }
 .signoff span { font-family: var(--f-display); font-weight: 400; color: var(--ink); letter-spacing: .02em; }
 
-/* mobile cover: centred type */
+/* mobile + tablet cover: one centred column */
 @media (max-width: 899px) {
-  .start-copy { text-align: center; align-items: center; }
+  .start-visual { width: min(100%, 360px, 30svh * .91); margin-bottom: -7%; }
+  .start-copy { margin-top: clamp(10px, 1.6svh, 16px); text-align: center; align-items: center; }
+  .start-body { margin-top: 24px; }
+  .start-actions { margin-top: 28px; }
   .start-sub { margin-inline: auto; }
   .start-actions { align-self: stretch; }  /* keep the full-width start button */
+}
+/* phones: the pot sits right under the logo so the title arrives early; the
+   sign-off follows the time line at a set distance instead of being pushed to
+   the bottom edge, so no large empty band opens up between them.
+   Text, button and time stay one group. */
+@media (max-width: 599px) {
+  .start-grid { flex: 0 0 auto; padding-top: 4px; padding-bottom: 0; }
+  .start-visual { width: min(100%, 360px, 31svh * .91); }
+  .start-body { margin-top: clamp(16px, 2.6svh, 24px); }
+  .start-actions { margin-top: clamp(20px, 3svh, 28px); }
+  .start .signoff { margin-top: clamp(24px, 5svh, 48px); }
+}
+@media (min-width: 600px) and (max-width: 899px) {
+  .start-visual { width: min(100%, 380px, 36svh * .91); margin-bottom: -3%; }
+  .start-copy { max-width: 30rem; }
+  .start-title { font-size: min(2.75rem, 9.2cqi); }
+  .start-title-ko { font-size: 1.5rem; }
+  .start-sub { font-size: 1.125rem; }
 }
 
 @media (min-width: 900px) {
@@ -320,12 +351,21 @@ html { scrollbar-color: var(--pot-rim) var(--paper-deep); }
     padding-block: 0;
   }
   .start-copy { grid-area: copy; margin: 0; max-width: 36rem; }
+  /* the pot's mass sits low in its frame (steam on top), so lift the copy a touch */
+  .start-copy { padding-bottom: 2%; }
   .start-visual { grid-area: visual; width: min(100%, 540px, 68svh * .91); margin: 0 auto; }
-  .start-actions { flex-direction: row; align-items: center; gap: 24px; }
-  .start-actions .btn { width: auto; }
-  .start-meta { justify-content: flex-start; display: grid; grid-template-columns: auto auto; column-gap: 8px; }
-  .start-meta-ko { grid-column: 2; }
-  .start-meta-ko::before { content: none; }
+
+  .start-title { font-size: clamp(2.25rem, 3.6vw, 3.75rem); font-size: min(3.75rem, 10cqi); line-height: 1.05; }
+  .start-title-ko { margin-top: 12px; font-size: clamp(1.25rem, .9rem + .9vw, 1.625rem); }
+
+  .start-body { margin-top: 32px; }
+  .start-sub { font-size: 1.25rem; max-width: 31ch; }
+  .start-sub-ko { font-size: .9375rem; }
+
+  .start-actions { margin-top: 32px; align-self: flex-start; align-items: stretch; width: min(100%, 320px); }
+  .start-actions .btn { min-height: 64px; }
+  .start-meta { font-size: .875rem; }
+
   .signoff { text-align: left; padding-top: 0; }
 }
 
@@ -896,16 +936,6 @@ body[data-screen="start"] .start-copy > :nth-child(5) { animation-delay: .22s; }
 @media (max-width: 899px) {
   body { font-size: 1rem; }
 
-  /* start */
-  .start-visual { width: min(100%, 300px, 34svh * .91); margin-top: 4px; margin-bottom: -5%; }
-  .start-title { font-size: clamp(1.75rem, 1.1rem + 3.2vw, 2.5rem); line-height: 1.04; }
-  .start-title-ko { margin-top: 8px; font-size: clamp(1.125rem, .95rem + 1vw, 1.4rem); }
-  .start-sub { margin-top: 14px; font-size: 1rem; line-height: 1.45; }
-  .start-sub-ko { font-size: .875rem; }
-  .start-actions { margin-top: 18px; gap: 10px; }
-  .start-meta { font-size: .8125rem; }
-  .start-meta-ko { flex-basis: 100%; }
-  .start-meta-ko::before { content: none; }
   .brandbar { padding-top: 12px; }
   .logo-link img { height: 40px; }
   .signoff { padding-block: 14px 20px; font-size: .8125rem; }
