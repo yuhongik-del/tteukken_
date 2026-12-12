@@ -597,12 +597,13 @@ body[data-heat="suave"] .r-name { color: var(--brown); text-shadow: .05em .04em 
 .g-tick.is-major i { height: 9px; opacity: 1; }
 .g-tick.is-major b { visibility: visible; }
 
-.r-char { position: relative; display: grid; place-items: center; padding: 24px 0 8px; }
+.r-char { position: relative; display: grid; place-items: center; padding: 8px 0 8px; }
 .r-char-img { width: min(100%, 340px); }
 .char-ph--big { width: min(78%, 300px); aspect-ratio: 1; border-radius: 50%; padding: 0 16px; gap: 2px; align-content: center; }
 .char-ph--big span { font-size: clamp(1.1rem, .9rem + 1vw, 1.5rem); color: var(--ink); }
 .r-char .char-ph--big { background: color-mix(in srgb, var(--accent) 12%, var(--paper)); border-color: color-mix(in srgb, var(--accent) 70%, var(--ink)); }
-.r-heat { position: absolute; top: 0; left: 50%; width: min(70%, 260px); transform: translateX(-50%); overflow: visible; }
+/* heat marks sit in their own row above the character, never on top of it */
+.r-heat { display: block; width: min(70%, 260px); margin-bottom: 4px; overflow: visible; }
 .r-heat--picante use { color: var(--picante); }
 .r-heat--medio circle { fill: var(--paper); stroke: var(--medio); stroke-width: 3; }
 .r-heat--suave path { fill: none; stroke: var(--suave); stroke-width: 6; stroke-linecap: round; }
@@ -664,7 +665,7 @@ body[data-screen="result"] .r-heat > * { animation: rise 2.8s ease-in-out calc(v
     row-gap: 36px;
     align-items: start;
   }
-  .r-char { align-self: center; padding: 40px 0 0; }
+  .r-char { align-self: center; padding: 0; }
   .r-char-img { width: min(100%, 420px); }
   .char-ph--big { width: min(100%, 380px); }
   .r-food {
