@@ -283,7 +283,8 @@ html { scrollbar-color: var(--pot-rim) var(--paper-deep); }
   color: var(--ink);
   text-shadow: .045em .035em 0 color-mix(in srgb, var(--orange) 85%, transparent);
 }
-/* two phrases, each kept whole: "¿Qué nivel de picante / tienes hoy?" */
+/* phrases never split inside. Phones: "¿Qué nivel de picante / tienes hoy?"
+   (the first line holds two phrases); PC: one phrase per line. */
 .start-title-line { display: inline-block; }
 .start-title-ko {
   margin-top: 8px;
@@ -298,15 +299,15 @@ html { scrollbar-color: var(--pot-rim) var(--paper-deep); }
 .start-sub-ko { margin-top: 6px; font-size: .875rem; line-height: 1.5; color: var(--ink-soft); }
 
 /* button + time read as one unit: the time is the button's caption */
-.start-actions { margin-top: 24px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
-.start-actions .btn { width: 100%; min-height: 58px; }
+.start-actions { margin-top: 24px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.start-actions .btn { width: min(100%, 288px); min-height: 58px; }
+/* time: Spanish line with the clock, Korean line beneath it */
 .start-meta {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
-  column-gap: 6px; row-gap: 2px;
-  font-size: .8125rem; font-weight: 600; color: var(--ink-soft);
+  display: grid; grid-template-columns: auto auto; align-items: center;
+  column-gap: 6px; row-gap: 1px;
+  font-size: .8125rem; font-weight: 600; line-height: 1.4; color: var(--ink-soft);
 }
-.start-meta-ko { font-weight: 500; }
-.start-meta-ko::before { content: "·"; margin-right: 6px; }
+.start-meta-ko { grid-column: 2; font-weight: 500; }
 
 .signoff { padding: 16px var(--gutter) 20px; text-align: center; font-size: .8125rem; font-weight: 600; color: var(--ink-soft); }
 .signoff span { font-family: var(--f-display); font-weight: 400; color: var(--ink); letter-spacing: .02em; }
@@ -316,9 +317,8 @@ html { scrollbar-color: var(--pot-rim) var(--paper-deep); }
   .start-visual { width: min(100%, 360px, 30svh * .91); margin-bottom: -7%; }
   .start-copy { margin-top: clamp(10px, 1.6svh, 16px); text-align: center; align-items: center; }
   .start-body { margin-top: 24px; }
-  .start-actions { margin-top: 28px; }
+  .start-actions { margin-top: 28px; align-self: stretch; }
   .start-sub { margin-inline: auto; }
-  .start-actions { align-self: stretch; }  /* keep the full-width start button */
 }
 /* phones: the pot sits right under the logo so the title arrives early; the
    sign-off follows the time line at a set distance instead of being pushed to
@@ -326,10 +326,14 @@ html { scrollbar-color: var(--pot-rim) var(--paper-deep); }
    Text, button and time stay one group. */
 @media (max-width: 599px) {
   .start-grid { flex: 0 0 auto; padding-top: 4px; padding-bottom: 0; }
-  .start-visual { width: min(100%, 360px, 31svh * .91); }
+  .start-visual { width: min(100%, 340px, 37svh * .91); }
   .start-body { margin-top: clamp(16px, 2.6svh, 24px); }
   .start-actions { margin-top: clamp(20px, 3svh, 28px); }
   .start .signoff { margin-top: clamp(24px, 5svh, 48px); }
+}
+/* short phones (≈ 667px tall): keep button and time on the first screen */
+@media (max-width: 599px) and (max-height: 700px) {
+  .start-visual { width: min(100%, 340px, 32svh * .91); }
 }
 @media (min-width: 600px) and (max-width: 899px) {
   .start-visual { width: min(100%, 380px, 36svh * .91); margin-bottom: -3%; }
@@ -355,15 +359,16 @@ html { scrollbar-color: var(--pot-rim) var(--paper-deep); }
   .start-copy { padding-bottom: 2%; }
   .start-visual { grid-area: visual; width: min(100%, 540px, 68svh * .91); margin: 0 auto; }
 
-  .start-title { font-size: clamp(2.25rem, 3.6vw, 3.75rem); font-size: min(3.75rem, 10cqi); line-height: 1.05; }
+  .start-title { font-size: clamp(2.5rem, 1.2rem + 3vw, 4.125rem); line-height: 1.02; }
+  .start-title-line { display: block; }
   .start-title-ko { margin-top: 12px; font-size: clamp(1.25rem, .9rem + .9vw, 1.625rem); }
 
   .start-body { margin-top: 32px; }
   .start-sub { font-size: 1.25rem; max-width: 31ch; }
   .start-sub-ko { font-size: .9375rem; }
 
-  .start-actions { margin-top: 32px; align-self: flex-start; align-items: stretch; width: min(100%, 320px); }
-  .start-actions .btn { min-height: 64px; }
+  .start-actions { margin-top: 32px; align-self: flex-start; }
+  .start-actions .btn { width: auto; min-height: 64px; }
   .start-meta { font-size: .875rem; }
 
   .signoff { text-align: left; padding-top: 0; }
