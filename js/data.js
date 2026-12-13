@@ -184,7 +184,7 @@ window.TTK = {
   recipes: {
     /* ---------------- SUAVE · 뚝배기 바지락 술찜 ---------------- */
     suave: {
-      name: { ko: "뚝배기 바지락 술찜", es: "Makgeolli Clam Tang" },
+      name: { ko: "뚝배기 바지락 술찜", es: "Makgeolli Almejas Tang" },
       intro: {
         ko: "바지락 술찜과 알메하스 알 라 마리네라가 만난, 시원하고 담백한 한 그릇.",
         es: "El bajirak suljjim se encuentra con las almejas a la marinera: fresco, ligero y con un picor suave.",
