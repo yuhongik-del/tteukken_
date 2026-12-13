@@ -592,6 +592,8 @@
   // Recipe content: Spanish first, Korean translation underneath (as on every other screen)
   const kf = (o, tag = "span") => o ? `<${tag} class="kf-es">${esc(o.es)}</${tag}>${ko(o.ko, tag, "kf-ko")}` : "";
   const hd = (esText, koText) => `<span class="h-es">${esc(esText)}</span>${ko(koText, "span", "h-ko")}`;
+  // meta values: keep "2 personas" / "50–60 min" / "+ 1–2 h" together when the column is narrow
+  const glue = (o) => o && { ko: o.ko, es: String(o.es).replace(/^\+ /, "+\u00a0").replace(/(\d) (?=\S)/, "$1\u00a0") };
   const same = (a, b) => { const n = (v) => String(v).replace(/\s/g, "").replace(/[~–-]/g, "-"); return n(a) === n(b); };
 
   function ingredientRows(items) {
@@ -643,11 +645,11 @@
             <dl class="rc-meta">
               <div>
                 <dt>${icon("clock")}${hd("Tiempo", "조리 시간")}</dt>
-                <dd>${r.time ? kf(r.time) : "—"}${r.timeExtra ? `<span class="rc-extra-time">${kf(r.timeExtra)}</span>` : ""}</dd>
+                <dd>${r.time ? kf(glue(r.time)) : "—"}${r.timeExtra ? `<span class="rc-extra-time">${kf(glue(r.timeExtra))}</span>` : ""}</dd>
               </div>
               <div>
                 <dt>${icon("bowl")}${hd("Raciones", "인분")}</dt>
-                <dd>${r.servings ? kf(r.servings) : "—"}</dd>
+                <dd>${r.servings ? kf(glue(r.servings)) : "—"}</dd>
               </div>
               <div>
                 <dt>${icon("flame")}${hd("Picante", "매움지수")}</dt>

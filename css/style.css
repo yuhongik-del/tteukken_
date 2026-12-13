@@ -716,6 +716,9 @@ body[data-screen="result"] .r-heat > * { animation: rise 2.8s ease-in-out calc(v
 /* bilingual pair: español first (ink), 한국어 translation below (lighter, a step smaller) */
 .kf-es { display: block; }
 .kf-ko { display: block; margin-top: 2px; font-weight: 500; color: var(--ink-ko); }
+/* Korean breaks by word (keep-all): don't leave one word alone on the last line */
+.kf-ko, .r-desc p[lang="ko"], .r-food-text p[lang="ko"] { text-wrap: pretty; }
+.rc-desc .kf-ko, .pair-desc .kf-ko, .rc-extra-time .kf-ko { text-wrap: balance; }
 
 /* head: what it is, how hot, how long */
 .rc-head { display: grid; gap: 22px; }
@@ -751,8 +754,8 @@ body[data-screen="result"] .r-heat > * { animation: rise 2.8s ease-in-out calc(v
 .rc-meta dd .kf-es { font-weight: 700; font-size: 1rem; }
 .rc-meta dd .kf-ko { font-size: .75rem; }
 .rc-extra-time { display: block; margin-top: 6px; }
-.rc-extra-time .kf-es { font-size: .75rem; font-weight: 600; }
-.rc-extra-time .kf-ko { font-size: .6875rem; }
+.rc-meta .rc-extra-time .kf-es { font-size: .75rem; font-weight: 600; }
+.rc-meta .rc-extra-time .kf-ko { font-size: .6875rem; }
 .rc-level { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-weight: 800; font-size: 1rem; }
 .rc-level-ko { display: block; margin-top: 2px; font-size: .75rem; font-weight: 500; color: var(--ink-ko); }
 .flames { display: inline-flex; gap: 1px; }
@@ -760,7 +763,7 @@ body[data-screen="result"] .r-heat > * { animation: rise 2.8s ease-in-out calc(v
 .flame.is-on { color: var(--accent); }
 .rc-note { margin-top: 12px; font-size: .8125rem; color: var(--ink-soft); }
 .rc-note-es { font-weight: 700; color: var(--ink); }
-.rc-note .ko { color: var(--ink-ko); }
+.rc-note .ko { color: var(--ink-ko); white-space: nowrap; }
 
 /* sections */
 .rc-sec { margin-top: 48px; }
@@ -993,4 +996,13 @@ body[data-screen="start"] .start-copy > :nth-child(5) { animation-delay: .22s; }
   .pot-steam path { opacity: .8; }
   .pot-bubbles circle { transform: scale(1); }
   .thermo-fill { transition: none; }
+}
+
+/* small phones: the three recipe-meta columns are ~100px; keep values inside their column */
+@media (max-width: 399px) {
+  .rc-meta > div { padding-inline: 8px; }
+  .rc-meta dd .kf-es, .rc-level { font-size: .9375rem; }
+}
+@media (max-width: 359px) {
+  .rc-meta dd .kf-es, .rc-level { font-size: .8125rem; }
 }

@@ -190,7 +190,7 @@ window.TTK = {
         es: "El bajirak suljjim se encuentra con las almejas a la marinera: fresco, ligero y con un picor suave.",
       },
       time: { ko: "약 25~35분", es: "25–35 min aprox." },
-      timeExtra: { ko: "해감 1~2시간 별도", es: "+ 1–2 h para desarenar" },
+      timeExtra: { ko: "+ 해감 1~2시간", es: "+ 1–2 h para desarenar" },
       servings: { ko: "2인분", es: "2 personas" },
       ingredients: [
         { group: { ko: "주재료", es: "Ingredientes principales" }, items: [
@@ -208,7 +208,7 @@ window.TTK = {
           { ko: "국간장", es: "Salsa de soja para sopa (guk-ganjang)", qty: { ko: "1작은술", es: "1 cucharadita" } },
           { ko: "고춧가루", es: "Gochugaru (copos de chile coreano)", qty: { ko: "1/2작은술", es: "1/2 cucharadita" } },
           { ko: "후추", es: "Pimienta", qty: { ko: "약간", es: "Al gusto" } },
-          { ko: "소금", es: "Sal", qty: { ko: "약간 (필요한 경우에만)", es: "Una pizca (solo si hace falta)" } },
+          { ko: "소금", es: "Sal", qty: { ko: "필요시 약간", es: "Si hace falta" } },
         ] },
       ],
       steps: [
