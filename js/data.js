@@ -27,7 +27,7 @@ window.TTK = {
     },
     characterAlt: {                 // 결과 캐릭터 대체 텍스트
       suave: "Polpol sujetando una almeja — 바지락을 안은 폴폴이",
-      medio: "Polpol abrazando un chorizo — 초리조를 안은 폴폴이",
+      medio: "Polpol abrazando un chorizo — 초리소를 안은 폴폴이",
       picante: "Polpol rojo con un tenedor — 포크를 든 빨간 폴폴이",
     },
     pairing: {                      // 음료 페어링 일러스트 (800×800 무손실 WebP · 원본 3334px PNG는 assets/pairing/originals)
@@ -141,10 +141,10 @@ window.TTK = {
       },
       food: {
         es: "Guiso de tofu con chorizo",
-        ko: "초리조 두부찌개",
+        ko: "초리소 두부찌개",
         blurb: {
           es: "El jjigae coreano de tofu se encuentra con el chorizo español.",
-          ko: "한국의 두부찌개가 스페인의 초리조를 만났어요.",
+          ko: "한국의 두부찌개가 스페인의 초리소를 만났어요.",
         },
       },
     },

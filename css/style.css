@@ -297,7 +297,7 @@ html { scrollbar-color: var(--pot-rim) var(--paper-deep); }
 
 .start-body { margin-top: 20px; }
 .start-sub { font-size: 1.0625rem; font-weight: 600; line-height: 1.45; max-width: 30ch; text-wrap: pretty; }
-.start-sub-ko { margin-top: 6px; font-size: .875rem; line-height: 1.5; color: var(--ink-ko); }
+.start-sub-ko { margin-top: 6px; font-size: .875rem; line-height: 1.5; color: var(--ink-ko); text-wrap: balance; }
 
 /* button + time read as one unit: the time is the button's caption */
 .start-actions { margin-top: 24px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
@@ -455,8 +455,8 @@ html { scrollbar-color: var(--pot-rim) var(--paper-deep); }
   transition: background-color .18s ease, color .18s ease, transform .3s var(--ease-spring);
 }
 .opt-text { display: flex; flex-direction: column; gap: 3px; }
-.opt-es { font-weight: 600; font-size: 1.1875rem; line-height: 1.32; }
-.opt-ko { font-size: .875rem; font-weight: 500; line-height: 1.4; color: #7A5A47; /* a step darker: answer cards are tinted (4.7:1) */ transition: color .18s ease; }
+.opt-es { font-weight: 600; font-size: 1.1875rem; line-height: 1.32; text-wrap: balance; }
+.opt-ko { font-size: .875rem; font-weight: 500; line-height: 1.4; text-wrap: balance; color: #7A5A47; /* a step darker: answer cards are tinted (4.7:1) */ transition: color .18s ease; }
 
 @media (hover: hover) {
   .opt:hover { border-color: var(--ink); }
@@ -566,7 +566,7 @@ html { scrollbar-color: var(--pot-rim) var(--paper-deep); }
 body[data-heat="suave"] .r-name { color: var(--brown); text-shadow: .05em .04em 0 var(--suave); }
 .r-ko { font-family: var(--f-display); font-weight: 400; font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem); color: var(--ink); }
 .r-tag { margin-top: 24px; font-weight: 800; font-size: clamp(1.4rem, 1.1rem + 1.2vw, 1.875rem); line-height: 1.25; text-wrap: balance; max-width: 22ch; }
-.r-tag-ko { margin-top: 4px; font-weight: 700; font-size: 1.0625rem; line-height: 1.6; color: var(--ink-ko); }
+.r-tag-ko { margin-top: 4px; font-weight: 700; font-size: 1.0625rem; line-height: 1.6; color: var(--ink-ko); text-wrap: balance; }
 
 .r-level { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-weight: 700; font-size: 1rem; }
 .r-score { font-variant-numeric: tabular-nums; }
@@ -631,7 +631,7 @@ body[data-heat="suave"] .r-name { color: var(--brown); text-shadow: .05em .04em 
 .r-food-ko { display: block; margin-top: 4px; font-family: var(--f-display); font-size: .6em; color: color-mix(in srgb, var(--accent) 72%, var(--brown)); }
 .r-food-img { grid-area: img; }
 .r-food-text { grid-area: text; }
-.r-food-text p { max-width: 44ch; line-height: 1.7; }
+.r-food-text p { max-width: 44ch; line-height: 1.7; text-wrap: pretty; }
 .r-food-text p[lang="ko"] { margin-top: 4px; font-size: .9375rem; line-height: 1.75; color: var(--ink-ko); }
 .r-actions { grid-area: actions; display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
 .r-actions .btn { width: 100%; }
