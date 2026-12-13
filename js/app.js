@@ -588,16 +588,16 @@
   /* ---------------------------------------------------------------------
      RECIPE
      --------------------------------------------------------------------- */
-  const TBD = `<p class="tbd">${ko("레시피를 준비하고 있어요.", "span", "tbd-ko")}Receta en preparación — muy pronto aquí.</p>`;
-  // Recipe content: Korean first, Spanish underneath
-  const kf = (o, tag = "span") => o ? `${ko(o.ko, tag, "kf-ko")}<${tag} class="kf-es">${esc(o.es)}</${tag}>` : "";
-  const hd = (koText, esText) => `${ko(koText, "span", "h-ko")}<span class="h-es">${esc(esText)}</span>`;
+  const TBD = `<p class="tbd"><span class="tbd-es">Receta en preparación — muy pronto aquí.</span>${ko("레시피를 준비하고 있어요.", "span", "tbd-ko")}</p>`;
+  // Recipe content: Spanish first, Korean translation underneath (as on every other screen)
+  const kf = (o, tag = "span") => o ? `<${tag} class="kf-es">${esc(o.es)}</${tag}>${ko(o.ko, tag, "kf-ko")}` : "";
+  const hd = (esText, koText) => `<span class="h-es">${esc(esText)}</span>${ko(koText, "span", "h-ko")}`;
   const same = (a, b) => { const n = (v) => String(v).replace(/\s/g, "").replace(/[~–-]/g, "-"); return n(a) === n(b); };
 
   function ingredientRows(items) {
     return items.map((x) => {
       const q = x.qty || {};
-      const qty = q.ko && q.es && !same(q.ko, q.es) ? kf(q) : `<span class="kf-ko">${esc(q.es || q.ko || "")}</span>`;
+      const qty = q.ko && q.es && !same(q.ko, q.es) ? kf(q) : `<span class="kf-es">${esc(q.es || q.ko || "")}</span>`;
       return `<li><span class="ing-name">${kf(x)}</span><span class="ing-qty">${qty}</span></li>`;
     }).join("");
   }
@@ -611,7 +611,7 @@
           ${icon("info")}<span class="sr-only">Consejo de TTEUKKEUN · 뜨끈의 조리 팁</span>
         </button>
         <span class="tip-pop" id="${id}" role="tooltip">
-          <span class="tip-label">${hd("뜨끈의 조리 팁", "Consejo de TTEUKKEUN")}</span>
+          <span class="tip-label">${hd("Consejo de TTEUKKEUN", "뜨끈의 조리 팁")}</span>
           ${step.tips.map((t) => `<span class="tip-item">${kf(t)}</span>`).join("")}
         </span>
       </span>`;
@@ -636,43 +636,43 @@
           <figure class="rc-img">${foodSlot(type, "food-img")}</figure>
           <div class="rc-intro">
             <h1 class="rc-title" id="recipe-title">
-              ${ko(name.ko, "span", "rc-title-main")}
-              <span class="rc-title-es">${esc(name.es)}</span>
+              <span class="rc-title-main">${esc(name.es)}</span>
+              ${ko(name.ko, "span", "rc-title-ko")}
             </h1>
             <p class="rc-desc">${kf(r.intro || t.food.blurb)}</p>
             <dl class="rc-meta">
               <div>
-                <dt>${icon("clock")}${hd("조리 시간", "Tiempo")}</dt>
+                <dt>${icon("clock")}${hd("Tiempo", "조리 시간")}</dt>
                 <dd>${r.time ? kf(r.time) : "—"}${r.timeExtra ? `<span class="rc-extra-time">${kf(r.timeExtra)}</span>` : ""}</dd>
               </div>
               <div>
-                <dt>${icon("bowl")}${hd("인분", "Raciones")}</dt>
+                <dt>${icon("bowl")}${hd("Raciones", "인분")}</dt>
                 <dd>${r.servings ? kf(r.servings) : "—"}</dd>
               </div>
               <div>
-                <dt>${icon("flame")}${hd("매움지수", "Picante")}</dt>
+                <dt>${icon("flame")}${hd("Picante", "매움지수")}</dt>
                 <dd><span class="rc-level"><span class="flames" role="img" aria-label="Nivel ${t.level} de 3">${flames}</span>${t.name}</span>${ko(t.ko, "span", "rc-level-ko")}</dd>
               </div>
             </dl>
-            ${D.recipeNote ? `<p class="rc-note">${ko(D.recipeNote.ko)} · ${esc(D.recipeNote.es)}</p>` : ""}
+            ${D.recipeNote ? `<p class="rc-note"><span class="rc-note-es">${esc(D.recipeNote.es)}</span> · ${ko(D.recipeNote.ko)}</p>` : ""}
           </div>
         </header>
 
         <section class="rc-sec rc-ing" aria-labelledby="h-ing">
-          <h2 id="h-ing">${hd("재료", "Ingredientes")}</h2>
+          <h2 id="h-ing">${hd("Ingredientes", "재료")}</h2>
           ${r.ingredients ? r.ingredients.map((g) => `
             <div class="ing-group">
-              <h3>${hd(g.group.ko, g.group.es)}</h3>
+              <h3>${hd(g.group.es, g.group.ko)}</h3>
               <ul class="ing-table">${ingredientRows(g.items)}</ul>
             </div>`).join("") : TBD}
         </section>
 
         <section class="rc-sec rc-steps" aria-labelledby="h-steps">
-          <h2 id="h-steps">${hd("조리 방법", "Preparación")}</h2>
+          <h2 id="h-steps">${hd("Preparación", "조리 방법")}</h2>
           ${r.steps ? `<ol class="step-list">${r.steps.map((x, i) => `
             <li>
               <div class="step-head">
-                <h3 class="step-title">${hd(x.title.ko, x.title.es)}</h3>
+                <h3 class="step-title">${hd(x.title.es, x.title.ko)}</h3>
                 ${stepTip(x, i)}
               </div>
               <p>${kf(x)}</p>
@@ -681,7 +681,7 @@
       </article>
 
       <section class="rc-card rc-pair" aria-labelledby="h-pair">
-        <h2 id="h-pair">${hd("음료 페어링", "Maridaje")}</h2>
+        <h2 id="h-pair">${hd("Maridaje", "음료 페어링")}</h2>
         ${r.pairing ? `
           <div class="pair-grid">
             <figure class="pair-img">${pairImg
