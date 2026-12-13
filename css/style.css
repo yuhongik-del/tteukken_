@@ -782,15 +782,22 @@ body[data-screen="result"] .r-heat > * { animation: rise 2.8s ease-in-out calc(v
 .ing-group h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin: 22px 0 2px; font-size: .8125rem; }
 .ing-group h3 .h-es { font-weight: 700; }
 .ing-group h3 .h-ko { font-weight: 500; color: var(--ink-ko); }
+/* 2×2 grid, as in the wireframe: Spanish name | Spanish amount on one row,
+   Korean name | Korean amount on the next, so the Korean pair always lines up
+   even when the Spanish name wraps */
 .ing-table li {
-  display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+  display: grid; grid-template-columns: minmax(0, 1fr) fit-content(46%);
+  column-gap: 16px; align-items: baseline;
   padding: 10px 0;
   border-bottom: 2px dotted color-mix(in srgb, var(--ink) 30%, transparent);
   break-inside: avoid;
 }
-.ing-name .kf-es { font-weight: 600; font-size: .9375rem; line-height: 1.4; }
-.ing-name .kf-ko { font-size: .8125rem; line-height: 1.45; }
-.ing-qty { flex: none; max-width: 46%; text-align: right; font-variant-numeric: tabular-nums; text-wrap: balance; }
+.ing-name, .ing-qty { display: contents; }
+.ing-name .kf-es { grid-area: 1 / 1; font-weight: 600; font-size: .9375rem; line-height: 1.4; }
+.ing-name .kf-ko { grid-area: 2 / 1; font-size: .8125rem; line-height: 1.45; }
+.ing-qty .kf-es { grid-area: 1 / 2; }
+.ing-qty .kf-ko { grid-area: 2 / 2; }
+.ing-qty { text-align: right; font-variant-numeric: tabular-nums; text-wrap: balance; }
 .ing-qty .kf-es { font-weight: 700; font-size: .9375rem; line-height: 1.4; }
 .ing-qty .kf-ko { font-size: .8125rem; line-height: 1.45; }
 
@@ -812,6 +819,13 @@ body[data-screen="result"] .r-heat > * { animation: rise 2.8s ease-in-out calc(v
   font-family: var(--f-display); font-size: 1rem;
 }
 .step-head { position: relative; display: flex; align-items: center; gap: 8px; min-height: 46px; }
+/* phones/tablets: the tip icon sits in the same spot on every step —
+   right edge, level with the step number — however long the title is */
+@media (max-width: 899px) {
+  .step-head { align-items: flex-start; }
+  .step-title { flex: 1; min-height: 46px; align-content: center; }
+  .step-head .tip { flex: none; margin-top: 7px; }
+}
 .step-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
 .step-title .h-es { font-weight: 700; font-size: 1.0625rem; }
 .step-title .h-ko { font-weight: 500; font-size: .9375rem; color: var(--ink-ko); }
