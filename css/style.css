@@ -787,7 +787,7 @@ body[data-screen="result"] .r-heat > * { animation: rise 2.8s ease-in-out calc(v
 }
 .ing-name .kf-es { font-weight: 600; font-size: .9375rem; line-height: 1.4; }
 .ing-name .kf-ko { font-size: .8125rem; line-height: 1.45; }
-.ing-qty { flex: none; max-width: 46%; text-align: right; font-variant-numeric: tabular-nums; }
+.ing-qty { flex: none; max-width: 46%; text-align: right; font-variant-numeric: tabular-nums; text-wrap: balance; }
 .ing-qty .kf-es { font-weight: 700; font-size: .9375rem; line-height: 1.4; }
 .ing-qty .kf-ko { font-size: .8125rem; line-height: 1.45; }
 
