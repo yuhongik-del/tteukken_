@@ -805,7 +805,7 @@
       if (missing !== -1) { location.replace(`#/test/${missing + 1}`); return; }
 
       const prev = currentScreen === "quiz" ? currentQ : -1;
-      const changed = show("quiz", "none", `Pregunta ${r.q + 1} de ${TOTAL} · TTEUKKEUN`);
+      const changed = show("quiz", "none", `Pregunta ${r.q + 1} de ${TOTAL} · TTEUKKEUN 뜨끈`);
       if (changed) { currentQ = -1; stage.innerHTML = ""; renderMascot(); }
       showQuestion(r.q, r.q >= prev ? 1 : -1);
       return;
@@ -813,7 +813,7 @@
 
     if (r.screen === "result") {
       const t = D.types[r.type];
-      show("result", r.type, `${t.name} · ${t.ko} · TTEUKKEUN`);
+      show("result", r.type, `${t.name} · ${t.ko} · TTEUKKEUN 뜨끈`);
       renderResult(r.type);
       $("#result-title").setAttribute("tabindex", "-1");
       $("#result-title").focus({ preventScroll: true });
@@ -822,14 +822,14 @@
 
     if (r.screen === "recipe") {
       const t = D.types[r.type];
-      show("recipe", r.type, `Receta · ${(D.recipes[r.type].name || t.food).es} · TTEUKKEUN`);
+      show("recipe", r.type, `Receta · ${(D.recipes[r.type].name || t.food).es} · TTEUKKEUN 뜨끈`);
       renderRecipe(r.type);
       $("#recipe-title").setAttribute("tabindex", "-1");
       $("#recipe-title").focus({ preventScroll: true });
       return;
     }
 
-    show("start", "none", "TTEUKKEUN · ¿Qué nivel de picante tienes hoy?");
+    show("start", "none", "TTEUKKEUN 뜨끈 · ¿Qué nivel de picante tienes hoy?");
   }
 
   renderLogos();
