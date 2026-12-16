@@ -428,7 +428,7 @@ window.TTK = {
               es: "El ttukbaegi conserva el calor mucho tiempo y sigue muy caliente aunque apagues el fuego. Rectifica la sal antes de apagarlo." },
           ] },
       ],
-      pairing: { name: "Rioja Cooler",
+      pairing: { name: "Omija Rioja Cooler",
         nameKo: "오미자 리오하 쿨러",
         base: { ko: "리오하 크리안사 + 오미자청", es: "Rioja Crianza + sirope de omija" },
         es: "Lo agridulce de la omija le pone un final fresco y ligero al picante de las Patatas Gamjatang.",
