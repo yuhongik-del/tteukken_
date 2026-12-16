@@ -887,9 +887,35 @@ body[data-screen="result"] .r-heat > * { animation: rise 2.8s ease-in-out calc(v
 /* drink art is a transparent PNG/WebP: shown as drawn, no frame */
 .pair-img img { border-radius: 0; }
 .pair-name { font-family: var(--f-display); font-size: clamp(1.4rem, 1.1rem + 1vw, 1.875rem); line-height: 1.1; }
-.pair-desc { margin-top: 10px; max-width: 44ch; }
+.pair-name-ko { margin-top: 6px; font-family: var(--f-display); letter-spacing: 0; font-size: clamp(1rem, .9rem + .4vw, 1.25rem); line-height: 1.2; color: color-mix(in srgb, var(--accent) 72%, var(--brown)); }
+.pair-base { margin-top: 12px; font-size: .8125rem; line-height: 1.45; }
+.pair-base .kf-es { font-weight: 700; }
+.pair-desc { margin-top: 12px; max-width: 44ch; }
 .pair-desc .kf-es { font-weight: 500; line-height: 1.6; }
 .pair-desc .kf-ko { margin-top: 6px; font-size: .9375rem; font-weight: 400; line-height: 1.7; }
+/* the drink's own recipe: ingredients | steps (stacked on phones) */
+.pair-recipe { display: grid; gap: 28px; margin-top: 32px; padding-top: 24px; border-top: 2px dotted color-mix(in srgb, var(--ink) 30%, transparent); }
+.pair-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font-size: .9375rem; }
+.pair-h .h-es { font-weight: 700; }
+.pair-h .h-ko { font-weight: 500; font-size: .8125rem; color: var(--ink-ko); }
+.pair-recipe .ing-table { columns: auto; margin-top: 2px; }
+.pair-steps { counter-reset: pstep; margin-top: 2px; }
+.pair-steps li {
+  counter-increment: pstep;
+  display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 12px; align-items: start;
+  padding: 10px 0;
+  border-bottom: 2px dotted color-mix(in srgb, var(--ink) 30%, transparent);
+}
+.pair-steps li::before {
+  content: counter(pstep);
+  grid-row: 1 / span 2;
+  display: grid; place-items: center;
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--accent); color: var(--on-accent);
+  font-family: var(--f-display); font-size: .875rem;
+}
+.pair-steps .kf-es { grid-column: 2; font-size: .9375rem; line-height: 1.5; padding-top: 2px; }
+.pair-steps .kf-ko { grid-column: 2; font-size: .8125rem; line-height: 1.6; }
 @media (max-width: 899px) {
   .pair-grid { justify-items: center; text-align: center; }
   .pair-desc { margin-inline: auto; }
@@ -920,6 +946,7 @@ body[data-screen="result"] .r-heat > * { animation: rise 2.8s ease-in-out calc(v
   .rc-head { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); align-items: center; gap: 44px; }
   .rc-sec { margin-top: 64px; }
   .pair-grid { grid-template-columns: 220px minmax(0, 1fr); align-items: center; gap: 36px; }
+  .pair-recipe { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 44px; }
   .rc-foot { margin-top: 40px; }
 }
 

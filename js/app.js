@@ -691,9 +691,22 @@
               : `<span class="food-ph">${icon("image")}<span>${esc(r.pairing.name)}</span><small>foto en camino</small></span>`}</figure>
             <div class="pair-text">
               <p class="pair-name">${esc(r.pairing.name)}</p>
+              ${r.pairing.nameKo ? ko(r.pairing.nameKo, "p", "pair-name-ko") : ""}
+              ${r.pairing.base ? `<p class="pair-base">${kf(r.pairing.base)}</p>` : ""}
               <p class="pair-desc">${kf(r.pairing)}</p>
             </div>
-          </div>` : TBD}
+          </div>
+          ${r.pairing.ingredients ? `
+          <div class="pair-recipe">
+            <div class="pair-col">
+              <h3 class="pair-h">${hd("Ingredientes (1 copa)", "재료 (1잔)")}</h3>
+              <ul class="ing-table">${ingredientRows(r.pairing.ingredients)}</ul>
+            </div>
+            <div class="pair-col">
+              <h3 class="pair-h">${hd("Preparación", "만드는 법")}</h3>
+              <ol class="pair-steps">${r.pairing.steps.map((x) => `<li>${kf(x, "span")}</li>`).join("")}</ol>
+            </div>
+          </div>` : ""}` : TBD}
       </section>
 
       <div class="rc-foot">
