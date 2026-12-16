@@ -30,7 +30,7 @@ window.TTK = {
       medio: "Polpol abrazando un chorizo — 초리소를 안은 폴폴이",
       picante: "Polpol rojo con un tenedor — 포크를 든 빨간 폴폴이",
     },
-    pairing: {                      // 음료 페어링 일러스트 (800×800 무손실 WebP · 원본 3334px PNG는 assets/pairing/originals)
+    pairing: {                      // 음료 페어링 일러스트 (800×800 무손실 WebP, 투명 배경 · 원본 PNG는 assets/pairing/originals)
       suave: "assets/pairing/pairing-suave.webp",
       medio: "assets/pairing/pairing-medio.webp",
       picante: "assets/pairing/pairing-picante.webp",

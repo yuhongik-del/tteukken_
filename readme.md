@@ -39,7 +39,7 @@ assets/logo/        로고
 | 시작 화면 일러스트 | `assets.heroImageWebp` 등 → `assets/hero/` | 애니메이션 WebP. 원본 PNG 프레임(1000×1100, 30fps, 151장)은 `assets/hero/frames/`에 보관 |
 | 결과 화면 캐릭터 | `assets.characters.*` → `assets/characters/result-*.png` | 1080×1080 투명 PNG |
 | 음식 일러스트 | `assets.food.*` → `assets/food/food-*.webp` | 1200×1200 투명 PNG → 무손실 WebP로 변환. 원본 PNG는 같은 폴더에 보관 |
-| 음료 페어링 | `assets.pairing.*` → `assets/pairing/pairing-*.webp` | 800×800 WebP (흰 배경 가능). 원본 PNG는 `assets/pairing/originals/`에 보관 |
+| 음료 페어링 | `assets.pairing.*` → `assets/pairing/pairing-*.webp` | 800×800 WebP (투명 배경). 원본 PNG는 `assets/pairing/originals/`에 보관 |
 
 레시피 3종은 `js/data.js`의 `recipes`에 입력되어 있습니다 (레시피 페이지는 스페인어 → 한국어 번역 순으로 표시).
 한국어 병기를 끄려면 `config.showKorean: false`로 바꿉니다.
