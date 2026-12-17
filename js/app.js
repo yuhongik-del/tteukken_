@@ -320,8 +320,10 @@
   // but never go below ~the answer text size (beyond that, long ones wrap).
   function fitTitle(el) {
     if (!el) return;
-    const text = el.textContent;
     el.style.fontSize = "";
+    // phones: no squeezing onto one line; the question wraps (balanced) at a calmer size
+    if (matchMedia("(max-width: 599px)").matches) return;
+    const text = el.textContent;
     el.classList.add("is-fitting");
     const base = parseFloat(getComputedStyle(el).fontSize);
     const range = document.createRange();
