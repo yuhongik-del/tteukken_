@@ -1044,6 +1044,7 @@ body[data-screen="start"] .start-copy > :nth-child(5) { animation-delay: .22s; }
 
 /* small phones: the three recipe-meta columns are ~100px; keep values inside their column */
 @media (max-width: 399px) {
+  .rc-meta { grid-template-columns: repeat(3, minmax(min-content, 1fr)); }  /* "2 personas" never touches the divider */
   .rc-meta > div { padding-inline: 8px; }
   .rc-meta dd .kf-es, .rc-level { font-size: .9375rem; }
 }
