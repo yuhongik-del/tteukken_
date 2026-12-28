@@ -120,8 +120,8 @@ window.TTK = {
         ko: "차분하고 여유로운 하루. 담백하고 깔끔한 맛으로 속까지 편안하게 데워요.",
       },
       food: {
-        es: "Almejas al vapor con makgeolli",
-        ko: "바지락 술찜",
+        es: "Makgeolli Almejas Tang",
+        ko: "뚝배기 바지락 술찜",
         blurb: {
           es: "Almejas al vapor con makgeolli, el vino de arroz coreano. Un caldo limpio y suave.",
           ko: "막걸리로 쪄낸 바지락. 맑고 부드러운 국물.",
@@ -141,7 +141,7 @@ window.TTK = {
       },
       food: {
         es: "Guiso de tofu con chorizo",
-        ko: "초리소 두부찌개",
+        ko: "뚝배기 초리소 두부찌개",
         blurb: {
           es: "El jjigae coreano de tofu se encuentra con el chorizo español.",
           ko: "한국의 두부찌개가 스페인의 초리소를 만났어요.",
@@ -160,8 +160,8 @@ window.TTK = {
         ko: "에너지가 넘치는 오늘! 풍부한 재료와 진한 국물로 화끈하게 풀어요.",
       },
       food: {
-        es: "Patatas a la riojana al estilo gamjatang",
-        ko: "파타타스 감자탕",
+        es: "Patatas Gamjatang",
+        ko: "뚝배기 파타타스 감자탕",
         blurb: {
           es: "Las patatas a la riojana, reinterpretadas como un gamjatang intenso y picante.",
           ko: "리오하식 감자 스튜를 진하고 매운 감자탕으로.",
