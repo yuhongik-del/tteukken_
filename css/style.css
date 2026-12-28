@@ -372,7 +372,8 @@ html { scrollbar-color: var(--pot-rim) var(--paper-deep); }
   .start-sub-ko { font-size: .9375rem; }
 
   /* time sits beside the button, as before */
-  .start-actions { margin-top: 32px; align-self: flex-start; flex-direction: row; align-items: center; gap: 24px; }
+  .start-actions { margin-top: 32px; align-self: flex-start; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+  .start-meta > span:not(.start-meta-ko) { white-space: nowrap; }   /* too narrow? the time drops under the button instead of breaking */
   .start-actions .btn { width: auto; min-height: 64px; }
   .start-meta { font-size: .9375rem; }
 
@@ -688,7 +689,7 @@ body[data-screen="result"] .r-heat > * { animation: rise 2.8s ease-in-out calc(v
   .r-food-text { margin-top: 20px; }
   .r-actions { margin-top: 30px; }
   .r-actions { flex-direction: row; flex-wrap: wrap; }
-  .r-actions .btn { width: auto; }
+  .r-actions .btn { width: auto; flex: 1 0 auto; }   /* side by side they share the row; once wrapped each takes the full line */
 }
 
 /* ---------- 10. RECIPE --------------------------------------------------- */
